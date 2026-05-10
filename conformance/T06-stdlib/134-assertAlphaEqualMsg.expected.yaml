@@ -1,0 +1,4 @@
+# §15.5 — assertAlphaEqualMsg success returns Unit
+results:
+  - atoms: ["()"]
+profile: Core

@@ -1,0 +1,5 @@
+# cons-atom output fed to decons-atom
+results:
+  - atoms: ["((cons-atom a (b c)) ())"]
+tags: ["cons-atom-unevaluated-arg"]
+profile: Kernel

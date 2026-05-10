@@ -1,0 +1,5 @@
+# §06.11 — multiple alternatives collected
+# We verify the pairs are present; order is implementation-defined (§06.11.4)
+tags: ["collapse-bind-order-insensitive"]
+order_significant: false
+profile: Kernel

@@ -1,0 +1,11 @@
+# Pragma setters return ().
+# Both pragma modes compute (+ 1 2) = 3. The difference is only
+# observable on mis-typed inputs (which would pass through in bare-minimal
+# and be caught in auto); this basic test confirms the mode setter works.
+results:
+  - atoms: ["()"]
+  - atoms: ["3"]
+  - atoms: ["()"]
+  - atoms: ["3"]
+profile: Full
+tags: ["integration", "pragma", "interpreter", "bare-minimal"]

@@ -1,0 +1,4 @@
+# §11.7 — negative test for if error no args; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

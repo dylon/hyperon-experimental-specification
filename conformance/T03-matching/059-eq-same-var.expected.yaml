@@ -1,0 +1,4 @@
+# Same variable compared
+results:
+  - atoms: ["True"]
+profile: Core

@@ -1,0 +1,4 @@
+# §08 — get-type-on-grounded
+results:
+  - atoms: ["Number"]
+profile: Core

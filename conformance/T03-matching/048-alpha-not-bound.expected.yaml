@@ -1,0 +1,4 @@
+# Not alpha: different structure of variables
+results:
+  - atoms: ["False"]
+profile: Core

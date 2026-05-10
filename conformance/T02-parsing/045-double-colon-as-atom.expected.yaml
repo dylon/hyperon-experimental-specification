@@ -1,0 +1,4 @@
+# §02 — double colon as atom
+results:
+  - atoms: ["(:: foo)"]
+profile: Kernel

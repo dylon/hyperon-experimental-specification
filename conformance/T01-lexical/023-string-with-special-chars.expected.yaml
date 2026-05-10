@@ -1,0 +1,4 @@
+# §01.4.2 — ; and parens inside a string are content
+results:
+  - atoms: ['"this ; is not a comment, and (this) is fine"']
+profile: Kernel

@@ -1,0 +1,6 @@
+# chain binds $x to NotReducible and substitutes it into (wrapped $x),
+# yielding (wrapped NotReducible).
+results:
+  - atoms: ["(wrapped NotReducible)"]
+profile: Kernel
+tags: ["kernel", "chain", "notreducible", "special-atoms"]

@@ -1,0 +1,7 @@
+results:
+  - atoms: ["ok"]
+  - atoms: ["ok"]
+  - atoms: ["ok"]
+  - atoms: ["ok"]
+profile: Core
+tags: ["typing", "undefined", "type-match", "wildcard"]

@@ -1,0 +1,14 @@
+# Implementation may either reject the unknown escape (strict mode)
+# or preserve it literally (permissive mode). Both are conforming.
+# Test: accept EITHER result.
+alternatives:
+  - results:
+      - atoms: ['"hello\qworld"']
+    errors: []
+    terminates: true
+  - results: []
+    errors:
+      - "(Error parse \"unknown escape sequence\")"
+    terminates: true
+profile: Kernel
+tags: ["lexical", "escape", "alternatives"]

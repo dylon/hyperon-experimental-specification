@@ -1,0 +1,4 @@
+# §06.6.4 — wrong arity
+errors:
+  - '(Error (chain) "expected: (chain <nested> (: <var> Variable) <templ>), found: (chain)")'
+profile: Kernel

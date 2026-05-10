@@ -1,0 +1,7 @@
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: []
+  - atoms: ["(1 2)", "(3 4)", "(5 6)"]
+    order_significant: false
+profile: Kernel

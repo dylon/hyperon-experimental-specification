@@ -1,0 +1,4 @@
+# §06.9 — decons atom splits head tail
+results:
+  - atoms: ["(1 (2 3))"]
+profile: Kernel

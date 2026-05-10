@@ -1,0 +1,5 @@
+results:
+  - atoms: []
+  - atoms: ["$a"]
+bindings_modulo_alpha: true
+profile: Core

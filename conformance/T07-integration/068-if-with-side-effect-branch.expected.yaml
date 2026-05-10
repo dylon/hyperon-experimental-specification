@@ -1,0 +1,4 @@
+# §11 — if-with-side-effect-branch
+results:
+  - atoms: ["yes"]
+profile: Core

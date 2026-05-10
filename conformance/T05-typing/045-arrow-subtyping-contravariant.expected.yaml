@@ -1,0 +1,13 @@
+# At minimum, get-type returns the declared type.
+# Full-profile implementations MAY also return supertypes (-> Dog Color)
+# via SUB-ARROW; Kernel/Core implementations return only the nominal type.
+alternatives:
+  - results:
+      - atoms: ["(-> Animal Black)"]
+    profile: Core
+  - results:
+      - atoms: ["(-> Animal Black)", "(-> Dog Color)"]
+        order_significant: false
+    profile: Full
+profile: Core
+tags: ["typing", "sub-arrow", "subtyping", "profile-dependent"]

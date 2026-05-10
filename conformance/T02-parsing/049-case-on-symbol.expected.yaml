@@ -1,0 +1,4 @@
+# §02 — case on symbol
+results:
+  - atoms: ["y"]
+profile: Kernel

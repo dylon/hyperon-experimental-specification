@@ -1,0 +1,4 @@
+# §02 — type decl as atom
+results:
+  - atoms: ["(: foo Bar)"]
+profile: Kernel

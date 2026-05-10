@@ -1,0 +1,4 @@
+# §06.6 — chain bad shape too few args
+results:
+  - atoms: ["caught"]
+profile: Kernel

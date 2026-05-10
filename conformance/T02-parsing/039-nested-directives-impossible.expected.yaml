@@ -1,0 +1,3 @@
+# !! at start: first ! is directive, second starts a word !foo
+tags: ["implementation-sensitive-to-double-bang"]
+profile: Kernel

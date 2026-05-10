@@ -1,0 +1,4 @@
+# §04.11.3 — two unit atoms match
+results:
+  - atoms: ["yes"]
+profile: Kernel

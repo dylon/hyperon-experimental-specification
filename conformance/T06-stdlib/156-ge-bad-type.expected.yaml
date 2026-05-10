@@ -1,0 +1,4 @@
+# §13.3 — negative test for ge bad type; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

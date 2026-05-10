@@ -1,0 +1,4 @@
+# §04.3 M-EXPR-EXPR
+results:
+  - atoms: ["(1 2)"]
+profile: Kernel

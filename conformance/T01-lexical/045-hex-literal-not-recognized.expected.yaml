@@ -1,0 +1,4 @@
+# §01 — 0xff is a Symbol (no hex literal support in HE 0.2.10)
+results:
+  - atoms: ["Symbol"]
+profile: Kernel

@@ -1,0 +1,4 @@
+# §06.6 — chain evaluates then binds
+results:
+  - atoms: ["30"]
+profile: Kernel

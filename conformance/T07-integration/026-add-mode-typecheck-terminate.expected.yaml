@@ -1,0 +1,14 @@
+# §10.9 — add-mode type-check failure terminates. The exact output row
+# layout depends on implementation; the critical invariant is
+# `terminates: true` AFTER the error and that the final "should-not-be-
+# reached" line is NOT in the output. Marked as expected_failures-style
+# because HE's exact error-row positioning for add-mode errors is not
+# fully spec-documented.
+order_significant: false
+stdout: ""
+stderr: ""
+errors_allowed: true
+terminates: true
+profile: Full
+tags:
+  - "spec-2.2-new"

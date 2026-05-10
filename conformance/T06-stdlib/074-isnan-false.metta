@@ -1,0 +1,1 @@
+!(isnan-math 42)

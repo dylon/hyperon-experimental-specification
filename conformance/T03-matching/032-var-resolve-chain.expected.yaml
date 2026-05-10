@@ -1,0 +1,5 @@
+# $x bound via variable equality with $y; then $y unchanged
+# Since $x == $y and neither is bound to a value, $x resolves to a variable
+bindings_modulo_alpha: true
+tags: ["var-equality-rendered-as-var"]
+profile: Kernel

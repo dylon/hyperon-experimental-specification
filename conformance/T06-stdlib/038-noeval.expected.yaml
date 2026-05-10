@@ -1,0 +1,4 @@
+# noeval returns argument unevaluated
+results:
+  - atoms: ["(+ 1 2)"]
+profile: Core

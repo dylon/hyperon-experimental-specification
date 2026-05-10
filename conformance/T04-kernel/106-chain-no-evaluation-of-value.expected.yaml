@@ -1,0 +1,4 @@
+# §06.6 — chain no evaluation of value
+results:
+  - atoms: ["5"]
+profile: Kernel

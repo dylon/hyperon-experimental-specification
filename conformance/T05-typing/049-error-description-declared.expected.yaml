@@ -1,0 +1,5 @@
+results:
+  - atoms: ["Type"]
+profile: Core
+tags:
+  - "he-expected-failure"

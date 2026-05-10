@@ -1,0 +1,4 @@
+# §08 — get type from a function-type declaration
+results:
+  - atoms: ["(-> Number Number)"]
+profile: Core

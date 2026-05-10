@@ -1,0 +1,4 @@
+# §11.4 — negative test for if non bool; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

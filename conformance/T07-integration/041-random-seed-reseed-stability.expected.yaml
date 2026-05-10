@@ -1,0 +1,9 @@
+# §17.1 — random-seed-reseed-stability
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["97"]
+profile: Full
+features:
+  - random

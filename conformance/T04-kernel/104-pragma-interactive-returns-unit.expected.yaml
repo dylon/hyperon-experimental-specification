@@ -1,0 +1,4 @@
+# §11.10 — pragma interactive returns unit
+results:
+  - atoms: ["()"]
+profile: Kernel

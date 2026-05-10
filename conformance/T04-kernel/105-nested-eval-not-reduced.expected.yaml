@@ -1,0 +1,4 @@
+# §06.4 — nested eval not reduced
+results:
+  - atoms: ["(eval (eval 5))"]
+profile: Kernel

@@ -1,0 +1,115 @@
+══════════════════════════════════════════════════════════════════════
+  Conformance Harness — Four-Layer Pipeline
+══════════════════════════════════════════════════════════════════════
+
+   Source: docs/conformance/04-harness-architecture.md.
+
+   Layers run top-to-bottom; data flows the same direction.
+
+
+   ╔════════════════════════════════════════════════════════════════╗
+   ║                                                                ║
+   ║                       LAYER 1 — CLI                            ║
+   ║                                                                ║
+   ║   verification/run-conformance.py                              ║
+   ║   ─────────────────────────────────                            ║
+   ║                                                                ║
+   ║   • argparse for command-line flags                            ║
+   ║   • Resolves --target, --profile, --sub-profile                ║
+   ║   • Parses --features into a Set[str]                          ║
+   ║   • Loads --manifest YAML for expected_failures                ║
+   ║   • Calls run_profile(...) → ProfileReport                     ║
+   ║   • Formats text + optional JSON output                        ║
+   ║                                                                ║
+   ╚════════════════════════════════════════════════════════════════╝
+                                  │
+                                  ▼
+   ╔════════════════════════════════════════════════════════════════╗
+   ║                                                                ║
+   ║                  LAYER 2 — ORCHESTRATOR                        ║
+   ║                                                                ║
+   ║   verification/conformance_harness/harness.py                  ║
+   ║   ────────────────────────────────────────────                 ║
+   ║                                                                ║
+   ║   • discover_tests(conf_dir, profile)                          ║
+   ║       → walks PROFILE_DIRS, loads .expected.yaml,              ║
+   ║         constructs TestCase records                            ║
+   ║   • load_expected_failures(manifest_path)                      ║
+   ║       → Set[test_id] flagged as known divergences              ║
+   ║   • run_test(test, target_cmd, ...)                            ║
+   ║       → feature-gate skip                                      ║
+   ║       → DAS-mid-flight skip                                    ║
+   ║       → invokes Layer 3 to run the target                      ║
+   ║       → invokes Layer 4 to compare outputs                     ║
+   ║       → classifies as pass | fail | skip | expected_failure    ║
+   ║   • run_profile(...) aggregates results into ProfileReport     ║
+   ║                                                                ║
+   ╚════════════════════════════════════════════════════════════════╝
+                                  │
+                                  ▼
+   ╔════════════════════════════════════════════════════════════════╗
+   ║                                                                ║
+   ║                  LAYER 3 — SUBPROCESS                          ║
+   ║                                                                ║
+   ║   verification/conformance_harness/runner.py                   ║
+   ║   ────────────────────────────────────────────                 ║
+   ║                                                                ║
+   ║   • run_target(target_cmd, test_file, timeout_sec=30)          ║
+   ║       → subprocess.run with timeout                            ║
+   ║       → captures stdout, stderr, exit_code                     ║
+   ║       → flags timed_out                                        ║
+   ║       → returns RunResult                                      ║
+   ║                                                                ║
+   ║   • parse_per_directive_stdout(stdout)                         ║
+   ║       → expects HE format: "[atom1, atom2, ...]" per directive ║
+   ║       → blank lines separate directives                        ║
+   ║       → handles parenthesis-respecting comma split             ║
+   ║       → returns List[List[str]]                                ║
+   ║                                                                ║
+   ╚════════════════════════════════════════════════════════════════╝
+                                  │
+                                  ▼
+   ╔════════════════════════════════════════════════════════════════╗
+   ║                                                                ║
+   ║                   LAYER 4 — COMPARATOR                         ║
+   ║                                                                ║
+   ║   verification/conformance_harness/parser.py                   ║
+   ║   ────────────────────────────────────────────                 ║
+   ║                                                                ║
+   ║   • parse_atom(text) → Atom (tagged tuple)                     ║
+   ║       — ("sym", name)                                          ║
+   ║       — ("var", name, vid)                                     ║
+   ║       — ("expr", (children...))                                ║
+   ║       — ("gnd", display)                                       ║
+   ║                                                                ║
+   ║   verification/conformance_harness/alpha.py                    ║
+   ║   ─────────────────────────────────────────                    ║
+   ║                                                                ║
+   ║   • canonicalize(atom)                                         ║
+   ║       — rename (var, name, id) → (var, "_", k)                 ║
+   ║         where k is left-to-right traversal index               ║
+   ║   • alpha_eq(a, b)                                             ║
+   ║       ⇔ canonicalize(a) = canonicalize(b)                      ║
+   ║   • multiset_eq(xs, ys, *, order_significant=False)            ║
+   ║       — Counter(canonicalize·xs) == Counter(canonicalize·ys)   ║
+   ║   • error_multiset_eq(xs, ys)                                  ║
+   ║       — always order-insensitive                               ║
+   ║                                                                ║
+   ╚════════════════════════════════════════════════════════════════╝
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │  TestResult + aggregated  │
+                    │  ProfileReport            │
+                    │                           │
+                    │  • text report → stdout   │
+                    │  • JSON report → optional │
+                    │  • exit 0 / 1 per CLI flag│
+                    └───────────────────────────┘
+
+
+   The standalone verification/compare.py is NOT shown — it is a
+   utility for comparing two YAML files outside the harness flow,
+   not part of the standard pipeline.
+
+══════════════════════════════════════════════════════════════════════

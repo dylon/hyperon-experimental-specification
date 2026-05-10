@@ -1,0 +1,7 @@
+# §08 — get-metatype-distinguishes-kinds
+results:
+  - atoms: ["Symbol"]
+  - atoms: ["Variable"]
+  - atoms: ["Expression"]
+  - atoms: ["Grounded"]
+profile: Core

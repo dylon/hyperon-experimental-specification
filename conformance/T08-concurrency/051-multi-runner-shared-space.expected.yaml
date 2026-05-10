@@ -1,0 +1,16 @@
+concurrency:
+  sub_profile: MT-Shared
+  threads: 2
+  scheduler: arbitrary
+  expected_outcome: any-of
+  multi_runner: true
+  shared_space_binding: "&shared"
+results:
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["(label-from-runner-A)"]
+profile: Full
+tags:
+  - concurrency
+  - sub-profile-mt
+  - multi-runner

@@ -1,0 +1,8 @@
+# spec-3.0 §8.7.6b
+# Number alternative type-checks; String alternative fails and its
+# error MUST be suppressed (success-preferring resolution).
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["(choose 42)"]
+profile: Core

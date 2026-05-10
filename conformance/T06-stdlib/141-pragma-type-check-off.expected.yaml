@@ -1,0 +1,4 @@
+# §11 — pragma! returns Unit on success
+results:
+  - atoms: ["()"]
+profile: Core

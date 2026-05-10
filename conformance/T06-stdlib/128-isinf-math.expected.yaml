@@ -1,0 +1,5 @@
+# §13.5 — isinf-math: 1.0 is finite (False); 1/0 is +inf (True)
+results:
+  - atoms: ["False"]
+  - atoms: ["True"]
+profile: Core

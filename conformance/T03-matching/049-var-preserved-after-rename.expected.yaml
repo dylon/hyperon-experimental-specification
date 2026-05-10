@@ -1,0 +1,5 @@
+# Apply g to a; result is (f a a)
+results:
+  - atoms: []
+  - atoms: ["(f a a)"]
+profile: Core

@@ -1,0 +1,4 @@
+# §06.8 — cons atom prepends head
+results:
+  - atoms: ["(1 2 3)"]
+profile: Kernel

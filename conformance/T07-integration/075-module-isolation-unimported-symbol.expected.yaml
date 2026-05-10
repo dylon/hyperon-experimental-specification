@@ -1,0 +1,4 @@
+# §09 — module-isolation-unimported-symbol
+results:
+  - atoms: ["found-it"]
+profile: Core

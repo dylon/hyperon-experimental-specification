@@ -1,0 +1,4 @@
+# §12.4 — negative test for filter atom bad pred; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

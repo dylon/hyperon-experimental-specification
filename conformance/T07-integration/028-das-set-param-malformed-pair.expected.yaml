@@ -1,0 +1,11 @@
+# Spec: §17.4 das-set-param! arity-error path.
+# HE 0.2.10 emits the message string verbatim (das.rs:354).
+results:
+  - atoms: ["()"]
+  - atoms: ["(Error (das-set-param! (max_answers)) \"das-set-param! expects an expression with two arguments: key and value, eg. !(das-set-param! (max_answers 100))\")"]
+profile: Full
+features: [das]
+tags:
+  - das
+  - das-no-network
+  - error-path

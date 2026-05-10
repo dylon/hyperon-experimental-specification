@@ -1,0 +1,4 @@
+# NotReducible is kept
+results:
+  - atoms: ["NotReducible"]
+profile: Kernel

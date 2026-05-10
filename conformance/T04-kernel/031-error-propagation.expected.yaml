@@ -1,0 +1,4 @@
+# Error atoms propagate as data
+results:
+  - atoms: ["(Error foo BadType)"]
+profile: Kernel

@@ -1,0 +1,4 @@
+# Same var x bound to A then B — conflict
+results:
+  - atoms: ["bad"]
+profile: Kernel

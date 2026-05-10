@@ -1,0 +1,4 @@
+# §02 — equation decl as atom
+results:
+  - atoms: ["(= foo bar)"]
+profile: Kernel

@@ -1,0 +1,5 @@
+# §15.6 — noreduce-eq returns True for identical, False for distinct
+results:
+  - atoms: ["True"]
+  - atoms: ["False"]
+profile: Core

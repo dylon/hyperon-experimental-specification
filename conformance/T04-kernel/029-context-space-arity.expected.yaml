@@ -1,0 +1,3 @@
+errors:
+  - '(Error (context-space extra) "expected: (context-space), found: (context-space extra)")'
+profile: Kernel

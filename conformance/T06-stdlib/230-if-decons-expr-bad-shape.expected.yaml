@@ -1,0 +1,4 @@
+# §11.5 — negative test for if decons expr bad shape; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

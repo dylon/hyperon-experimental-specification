@@ -1,0 +1,4 @@
+# Without declared type, the atom is %Undefined% which doesn't fail type-check
+# but runtime may error when + receives a non-Number
+tags: ["grounded-op-error-format"]
+profile: Core

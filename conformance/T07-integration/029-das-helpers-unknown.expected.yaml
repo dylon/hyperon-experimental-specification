@@ -1,0 +1,11 @@
+# Spec: §17.4 das-helpers! unknown-sub-op error.
+# HE 0.2.10 emits "Helper function <name> not found" per das.rs:604-606.
+results:
+  - atoms: ["()"]
+  - atoms: ["(Error (das-helpers! unknown-helper 1) \"Helper function unknown-helper not found\")"]
+profile: Full
+features: [das]
+tags:
+  - das
+  - das-no-network
+  - error-path

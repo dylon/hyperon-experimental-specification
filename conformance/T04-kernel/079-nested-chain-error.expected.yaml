@@ -1,0 +1,3 @@
+# Error propagates through chain as data
+tags: ["error-propagation-specific"]
+profile: Kernel

@@ -1,0 +1,4 @@
+# §15.2 — negative test for println no args; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

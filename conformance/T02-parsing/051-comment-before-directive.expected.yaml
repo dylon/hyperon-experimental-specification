@@ -1,0 +1,4 @@
+# §02 — comment before directive
+results:
+  - atoms: ["3"]
+profile: Kernel

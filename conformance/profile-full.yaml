@@ -1,0 +1,44 @@
+# MeTTa Conformance Profile Manifest — Full
+#
+# Spec reference: §20.4 (manifest schema), §0.3 (feature gates).
+# Consumed by: verification/conformance_harness/harness.py:load_expected_failures.
+# test_id format: "<dir-name>/<file-stem>" (harness.py:164).
+#
+# This manifest declares HE 0.2.10's known divergences from spec-3.0.5
+# under the Full profile. Tests listed in `expected_failures` will be
+# reported as `expected_failure` (not `fail`) when they fail.
+
+profile: Full
+
+notes: |
+  HE 0.2.10 is sub-profile ST and does not implement das-barrier!,
+  per-module pragma scoping, the ErrorDescription type declaration,
+  the CircularImport error code, or the DistributedSpace subtype rule.
+  These divergences are tracked in §E.9.2 of the spec (entries A–BB)
+  and surfaced here so the harness reports expected_failure instead of
+  fail. Run with `--features das,fileio,json,random` to claim the
+  Cargo features HE provides by default.
+
+features: [das, fileio, json, random]
+
+expected_failures:
+  # §C.10.1: ErrorDescription has no (: ErrorDescription Type) declaration
+  # in HE stdlib.metta. §E.9.2(K).
+  - T05-typing/049-error-description-declared
+
+  # §C.7i + §9.2.1b: HE does not raise CircularImport on cycles.
+  # §E.9.2(G).
+  - T07-integration/025-circular-import-raises-error
+
+  # §9.8.2: HE pragma table is runner-global, not per-module with
+  # parent-fallback. §E.9.2(U).
+  - T07-integration/050-pragma-scope-isolated
+  - T07-integration/052-pragma-shadow
+
+  # §5.4.1: HE does not register DistributedSpace as a SpaceType
+  # subtype atom. (Pre-existing test, tagged `he-expected-failure`.)
+  - T08-concurrency/133-distributed-space-subtype
+
+  # §17.4 + §21.13.5: HE 0.2.10 does not register `das-barrier!`
+  # (das.rs:67-122 lacks the registration). §E.9.2(V).
+  - T08-concurrency/301-das-converged-bisimilarity

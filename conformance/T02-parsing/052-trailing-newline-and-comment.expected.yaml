@@ -1,0 +1,4 @@
+# §02 — trailing newline and comment
+results:
+  - atoms: ["5"]
+profile: Kernel

@@ -1,0 +1,9 @@
+# Both directives use the same textual pattern but the interpreter
+# freshens $x to different IDs on each invocation. The Number custom
+# matcher's returned BindingsSet MUST be identical modulo α. Both
+# invocations therefore produce the same observable result.
+results:
+  - atoms: ["(alpha-1)"]
+  - atoms: ["(alpha-2)"]
+profile: Core
+bindings_modulo_alpha: true

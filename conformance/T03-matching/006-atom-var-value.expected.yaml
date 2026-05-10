@@ -1,0 +1,4 @@
+# §04.3 M-ATOM-VAR — $x binds to A
+results:
+  - atoms: ["A"]
+profile: Kernel

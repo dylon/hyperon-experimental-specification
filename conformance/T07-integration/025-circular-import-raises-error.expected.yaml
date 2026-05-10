@@ -1,0 +1,5 @@
+errors: ["(Error (import! &self self:module-a) CircularImport)"]
+profile: Full
+tags:
+  - "he-expected-failure"
+  - "requires-fixture-modules"

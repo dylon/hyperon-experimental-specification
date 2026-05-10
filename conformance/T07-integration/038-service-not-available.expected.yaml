@@ -1,0 +1,8 @@
+# §C.7g — ServiceNotAvailable when DAS unreachable
+results:
+  - atoms: ["()"]
+  - atoms: ["caught-svc-unavailable"]
+profile: Full
+features:
+  - das
+das_replica_state: mid-flight

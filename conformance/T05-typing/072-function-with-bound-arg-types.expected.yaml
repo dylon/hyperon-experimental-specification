@@ -1,0 +1,4 @@
+# §08 — function with bound arg types: declaration + body + call
+results:
+  - atoms: ["True"]
+profile: Core

@@ -1,0 +1,11 @@
+# Both (f thing) dispatches are type-valid: one via the Alpha arm,
+# one via the Beta arm. Since both are equations with the same body
+# (elaborated by stdlib/corelib), and the atom has both candidate
+# types, type_cast preserves both alternatives in the BindingsSet.
+# The final evaluated result is Done on both paths; because the
+# multi-set collapses to a single atom, we observe one result
+# element.
+results:
+  - atoms: ["Done"]
+profile: Core
+order_significant: false

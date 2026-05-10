@@ -1,0 +1,4 @@
+# §03.5 — unit atom
+results:
+  - atoms: ["()"]
+profile: Kernel

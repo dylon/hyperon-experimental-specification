@@ -1,0 +1,4 @@
+# §15.5 — negative test for alpha eq bad arity; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

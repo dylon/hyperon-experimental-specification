@@ -1,0 +1,53 @@
+# MeTTa Conformance Profile Manifest — Kernel
+#
+# Spec reference: §20.4 (manifest schema).
+# Consumed by: verification/conformance_harness/harness.py:load_expected_failures.
+#
+# The Kernel profile covers §01–§10 and Appendix A/B/C; the test
+# suite spans T01–T04. The expected_failures roster below tracks
+# HE 0.2.10 divergences from spec-3.0.5 measured empirically by the
+# extended harness (compare_results checks results, errors, stdout,
+# stderr, terminates).
+
+profile: Kernel
+
+notes: |
+  HE 0.2.10's known T01-lexical divergences from spec-3.0.5:
+  - HE produces no stdout for a `!` directive whose body is a bare
+    value (e.g., `!"hello"`, `!1`); spec expects the value as a
+    result atom. Affects 006-013, 016-017, 023.
+  - HE emits parse errors only as Fatal text on stderr (and aborts);
+    legacy tests assert these as `'parse error: …'` strings in
+    `errors:`. Affects 024-028, 031.
+  - HE's variable printer emits `(quote $name)` instead of `$name`
+    for top-level bare variables under certain pragmas. Affects
+    033, 036.
+
+  Each failure listed here corresponds to a real divergence that
+  belongs in §E.9.2 (some are already tracked there). Update this
+  list when HE patches land or spec language is reconciled.
+
+expected_failures:
+  # §E.9.2: HE silent on bang-prefixed bare values
+  - T01-lexical/006-string-basic
+  - T01-lexical/007-string-escape-newline
+  - T01-lexical/008-string-escape-tab
+  - T01-lexical/009-string-escape-backslash
+  - T01-lexical/010-string-hex-valid
+  - T01-lexical/011-string-unicode
+  - T01-lexical/012-variable-simple
+  - T01-lexical/013-variable-complex-name
+  - T01-lexical/016-non-ascii-word
+  - T01-lexical/017-non-ascii-variable
+  - T01-lexical/023-string-with-special-chars
+  # §E.9.2: HE emits parse errors as fatal stderr text, not
+  # `(Error parse "...")` atoms
+  - T01-lexical/024-unclosed-string
+  - T01-lexical/025-invalid-escape
+  - T01-lexical/026-hex-escape-out-of-range
+  - T01-lexical/027-hash-in-variable
+  - T01-lexical/028-unbalanced-close-paren
+  - T01-lexical/031-variable-hash-error
+  # §E.9.2: HE variable printer / quote-form divergence
+  - T01-lexical/033-bare-sigil
+  - T01-lexical/036-variable-print-roundtrip

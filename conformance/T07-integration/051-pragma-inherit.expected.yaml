@@ -1,0 +1,6 @@
+# spec-3.0 §9.8.2 (Workstream D)
+# Reading an unset pragma returns the documented default (here:
+# unset; the read returns NotReducible per HE 0.2.10's behaviour).
+results:
+  - atoms: ["NotReducible"]
+profile: Full

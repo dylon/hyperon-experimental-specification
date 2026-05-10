@@ -1,0 +1,4 @@
+# §18 — small-program-arith-let
+results:
+  - atoms: ["30"]
+profile: Core

@@ -1,0 +1,10 @@
+# spec-3.0 §5.10.1
+# Insertion order alpha → beta → gamma must be preserved.
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["(alpha beta gamma)"]
+    order_significant: true
+profile: Kernel

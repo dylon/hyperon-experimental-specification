@@ -1,0 +1,3 @@
+errors: ['Unexpected right bracket']
+terminates: false
+profile: Kernel

@@ -1,0 +1,7 @@
+# §17.3 — json-parse-malformed-raises
+results:
+  - atoms: ["()"]
+  - atoms: ["caught-malformed"]
+profile: Full
+features:
+  - json

@@ -1,0 +1,4 @@
+# §01.4.2 — \xFF > 0x7F is out of range
+errors: ['parse error: Invalid escape sequence']
+terminates: false
+profile: Kernel

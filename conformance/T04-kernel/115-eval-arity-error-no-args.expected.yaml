@@ -1,0 +1,4 @@
+# §06.4 — eval arity error no args
+results:
+  - atoms: ["caught"]
+profile: Kernel

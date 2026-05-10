@@ -1,0 +1,4 @@
+# Integer grounded atom has type Number
+results:
+  - atoms: ["Number"]
+profile: Core

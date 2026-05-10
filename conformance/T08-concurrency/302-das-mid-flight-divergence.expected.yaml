@@ -1,0 +1,43 @@
+# spec-3.0.5 §21.3.1.4: pre-barrier observations may see any
+# convergence-consistent prefix of in-flight mutations. The four
+# admissible outcomes for two adds + one match are: {}, {1}, {2},
+# {1, 2}. Per §17.4 (Bisimilarity for DAS), cross-replica
+# bisimilarity is NOT required; the harness compares any-of.
+concurrency:
+  sub_profile: MT-Shared
+  threads: 2
+  scheduler: arbitrary
+  expected_outcome: any-of
+results:
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: []
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["1"]
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["2"]
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["1", "2"]
+profile: Full
+sub_profile: MT-Shared
+features: [das]
+das_replica_state: mid-flight
+tags:
+  - das
+  - mt-shared
+  - das-network-required

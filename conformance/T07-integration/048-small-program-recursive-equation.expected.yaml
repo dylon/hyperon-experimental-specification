@@ -1,0 +1,5 @@
+# §18 — small-program-recursive-equation
+results:
+  - atoms: []
+  - atoms: ["42"]
+profile: Core

@@ -1,0 +1,4 @@
+# §11 — type-driven-error-then-recover
+results:
+  - atoms: ["recovered"]
+profile: Core

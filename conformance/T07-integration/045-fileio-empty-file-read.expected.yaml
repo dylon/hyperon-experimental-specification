@@ -1,0 +1,7 @@
+# §17.2 — fileio-empty-file-read
+results:
+  - atoms: ["()"]
+  - atoms: ["\"\""]
+profile: Full
+features:
+  - fileio

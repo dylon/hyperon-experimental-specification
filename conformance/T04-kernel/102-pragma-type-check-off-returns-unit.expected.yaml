@@ -1,0 +1,4 @@
+# §11.10 — pragma type check off returns unit
+results:
+  - atoms: ["()"]
+profile: Kernel

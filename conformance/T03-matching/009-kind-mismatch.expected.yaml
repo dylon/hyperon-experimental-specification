@@ -1,0 +1,4 @@
+# §04.3 M-KIND-MISMATCH — Symbol vs Expression
+results:
+  - atoms: ["else"]
+profile: Kernel

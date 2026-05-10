@@ -1,0 +1,17 @@
+# The quoted variable is printed to stdout. If the parser produced
+# $my-variable with ID = 0, the printed form is "$my-variable"
+# (no #ID suffix). If a freshening step has run, the printed form
+# is "$my-variable#<positive-decimal>".
+#
+# Harness note: this test validates the LEXICAL form of the print,
+# not the specific ID value (IDs are not observable per §19.2). A
+# conforming harness MAY verify the regex "^\$my-variable(#[0-9]+)?$"
+# on the stdout line. The automated comparator treats this as
+# informational pending a regex-capable harness.
+tags:
+  - "informational"
+  - "display-form"
+results:
+  - atoms: ["()"]
+stdout: "$my-variable\n"
+profile: Full

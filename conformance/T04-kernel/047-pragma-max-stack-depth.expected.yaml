@@ -1,0 +1,4 @@
+errors:
+  - "(Error (rec) StackOverflow)"
+terminates: true
+profile: Kernel

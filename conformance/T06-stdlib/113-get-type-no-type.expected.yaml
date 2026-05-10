@@ -1,0 +1,9 @@
+# §12.10 — ill-typed expression with no valid type ⇒ `Empty` symbol.
+results:
+  - atoms: ['Empty']
+    order_significant: false
+stdout: ""
+stderr: ""
+errors: []
+terminates: true
+profile: Core

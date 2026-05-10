@@ -1,0 +1,7 @@
+# §01 — empty program produces no results
+results: []
+stdout: ""
+stderr: ""
+errors: []
+terminates: true
+profile: Kernel

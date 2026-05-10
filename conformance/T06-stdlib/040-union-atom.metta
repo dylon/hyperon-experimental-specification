@@ -1,0 +1,1 @@
+!(union-atom (a b b c) (b c c d))

@@ -1,0 +1,5 @@
+# §13.5 — atan-math at 1 returns π/4 ≈ 0.7853981633974483
+results:
+  - atoms: ["0.7853981633974483"]
+profile: Core
+precision_ulp: 1

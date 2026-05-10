@@ -1,0 +1,4 @@
+# §06.9 — decons empty error
+results:
+  - atoms: ["caught"]
+profile: Kernel

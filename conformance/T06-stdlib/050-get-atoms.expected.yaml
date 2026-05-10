@@ -1,0 +1,3 @@
+# Order of returned atoms is implementation-defined
+tags: ["get-atoms-order-insensitive"]
+profile: Core

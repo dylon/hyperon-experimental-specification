@@ -1,0 +1,4 @@
+# §13.5 — negative test for trunc math bad type; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

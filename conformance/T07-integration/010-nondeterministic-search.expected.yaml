@@ -1,0 +1,3 @@
+# All descendants of alice (non-deterministic query)
+tags: ["nondeterministic-search-specific"]
+profile: Core

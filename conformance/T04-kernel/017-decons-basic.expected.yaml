@@ -1,0 +1,4 @@
+# §06.9
+results:
+  - atoms: ["(a (b c))"]
+profile: Kernel

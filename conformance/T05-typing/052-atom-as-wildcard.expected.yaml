@@ -1,0 +1,16 @@
+# §8.5.0b, §8.5.1 — `Atom` is a type-match wildcard on the interpreter
+# path. Every `(f …)` call reduces to `42` regardless of argument type.
+results:
+  - atoms: ['42']
+    order_significant: false
+  - atoms: ['42']
+    order_significant: false
+  - atoms: ['42']
+    order_significant: false
+  - atoms: ['42']
+    order_significant: false
+stdout: ""
+stderr: ""
+errors: []
+terminates: true
+profile: Core

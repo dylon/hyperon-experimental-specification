@@ -1,0 +1,4 @@
+# §11 — collapse-superpose-roundtrip
+results:
+  - atoms: ["1", "2", "3"]
+profile: Core

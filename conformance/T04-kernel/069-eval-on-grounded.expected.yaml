@@ -1,0 +1,4 @@
+# No rule matches a grounded atom as pure eval
+results:
+  - atoms: ["NotReducible"]
+profile: Core

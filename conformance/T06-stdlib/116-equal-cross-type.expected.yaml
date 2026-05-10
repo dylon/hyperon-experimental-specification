@@ -1,0 +1,13 @@
+# §11.6 — cross-type `==` returns False (not Error).
+results:
+  - atoms: ['False']
+    order_significant: false
+  - atoms: ['False']
+    order_significant: false
+  - atoms: ['False']
+    order_significant: false
+stdout: ""
+stderr: ""
+errors: []
+terminates: true
+profile: Core

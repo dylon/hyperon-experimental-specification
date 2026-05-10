@@ -1,0 +1,4 @@
+results:
+  - atoms: ["(* 1 10)", "(* 2 10)", "(* 3 10)"]
+    order_significant: false
+profile: Core

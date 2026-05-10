@@ -1,0 +1,7 @@
+results:
+  - atoms: ["()"]
+  - atoms: ["5"]
+  - atoms: []       # change-state! returns the mutated state, which is a StateMonad atom (opaque)
+    order_significant: false
+  - atoms: ["42"]
+profile: Core

@@ -1,0 +1,4 @@
+# §13 — get type float
+results:
+  - atoms: ["Number"]
+profile: Core

@@ -1,0 +1,4 @@
+# §06.10 — function return immediate
+results:
+  - atoms: ["42"]
+profile: Kernel

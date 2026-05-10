@@ -1,0 +1,10 @@
+# §11.7 — if-empty is unreserved; call returns as-is (NotReducible
+# propagation at the top level).
+results:
+  - atoms: ['(if-empty Empty yes no)']
+    order_significant: false
+stdout: ""
+stderr: ""
+errors: []
+terminates: true
+profile: Core

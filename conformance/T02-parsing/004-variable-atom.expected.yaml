@@ -1,0 +1,4 @@
+# §02.1 — unbound variable in its own directive
+results:
+  - atoms: ["$x"]
+profile: Kernel

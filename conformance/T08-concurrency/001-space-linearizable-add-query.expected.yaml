@@ -1,0 +1,19 @@
+concurrency:
+  sub_profile: MT-Shared
+  threads: 2
+  scheduler: arbitrary
+  expected_outcome: any-of
+results:
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["4"]   # both threads see {X, Y}; size 2 + 2 = 4
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["3"]   # one thread sees {X, Y} (=2), the other only its own (=1): total 3
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["2"]   # each thread sees only its own write: 1 + 1 = 2
+profile: Full
+tags:
+  - concurrency
+  - sub-profile-mt

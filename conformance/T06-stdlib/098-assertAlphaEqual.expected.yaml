@@ -1,0 +1,4 @@
+# $x and $y are alpha-equivalent
+results:
+  - atoms: ["()"]
+profile: Core

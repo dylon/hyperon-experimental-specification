@@ -1,0 +1,4 @@
+# §06.10.4 — function body must be Expression
+errors:
+  - '(Error (function Bar) "expected: (function (: <body> Expression)), found: (function Bar)")'
+profile: Kernel

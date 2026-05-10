@@ -1,0 +1,14 @@
+# Spec: §17.4 das-set-param!, §C.7k BadDasParam, §E.9.2(Y).
+# HE 0.2.10 emits the 3-element message-prefix Error per §E.9.2(Y);
+# spec-3.0.5 introduced and spec-3.0.6 retains the 4-element BadDasParam
+# preferred form. The harness matches the multiset; the Error's exact
+# message text is load-bearing for the HE reference run.
+results:
+  - atoms: ["()"]
+  - atoms: ["(Error (das-set-param! (nonexistent_key 42)) \"DAS Param 'nonexistent_key' does not exist\")"]
+profile: Full
+features: [das]
+tags:
+  - das
+  - das-no-network
+  - error-path

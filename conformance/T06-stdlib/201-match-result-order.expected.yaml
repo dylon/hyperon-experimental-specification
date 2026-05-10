@@ -1,0 +1,10 @@
+# spec-3.0 §5.10.1
+# Match results in insertion order: (k1 v1), (k2 v2), (k3 v3).
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["(k1 v1)", "(k2 v2)", "(k3 v3)"]
+    order_significant: true
+profile: Core

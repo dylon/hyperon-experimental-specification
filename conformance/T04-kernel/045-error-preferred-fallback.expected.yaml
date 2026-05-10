@@ -1,0 +1,5 @@
+# No matching equation for (f 2)
+results:
+  - atoms: []
+  - atoms: ["(f 2)"]
+profile: Core

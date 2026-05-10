@@ -1,0 +1,4 @@
+# §13.5 — cos-math at 0 returns 1.0
+results:
+  - atoms: ["1.0"]
+profile: Core

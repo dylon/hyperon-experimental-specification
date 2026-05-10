@@ -1,0 +1,7 @@
+results:
+  - atoms: ["()"]
+  - atoms: ["\"hello\""]
+profile: Full
+tags:
+  - platform-dependent
+  - fileio

@@ -1,0 +1,14 @@
+concurrency:
+  sub_profile: MT-Snapshot
+  threads: 2
+  scheduler: arbitrary
+  expected_outcome: exact
+results:
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["True"]
+profile: Full
+sub_profile: MT-Snapshot
+tags:
+  - concurrency
+  - sub-profile-mt-snapshot

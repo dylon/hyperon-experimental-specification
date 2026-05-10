@@ -1,0 +1,4 @@
+# §12.4 — negative test for subtraction atom bad type; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

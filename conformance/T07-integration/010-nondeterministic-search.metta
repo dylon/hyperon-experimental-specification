@@ -1,0 +1,6 @@
+(parent alice bob)
+(parent bob charlie)
+(parent alice diana)
+(= (ancestor $x $y) (parent $x $y))
+(= (ancestor $x $y) (, (parent $x $z) (ancestor $z $y)))
+!(ancestor alice $d)

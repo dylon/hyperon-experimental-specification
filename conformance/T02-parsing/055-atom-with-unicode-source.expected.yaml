@@ -1,0 +1,4 @@
+# §02 — Unicode-source symbol parses as a Symbol atom
+results:
+  - atoms: ["Symbol"]
+profile: Kernel

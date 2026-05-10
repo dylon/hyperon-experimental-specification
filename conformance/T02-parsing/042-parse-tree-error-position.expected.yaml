@@ -1,0 +1,6 @@
+results: []
+stderr: ".*"
+terminates: false
+profile: Kernel
+tags:
+  - "implementation-specific-error-text"

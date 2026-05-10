@@ -1,0 +1,4 @@
+# §11 — let-shadowing-respected
+results:
+  - atoms: ["101"]
+profile: Core

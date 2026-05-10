@@ -1,0 +1,4 @@
+# §02.1 — a bare symbol (no equations defined) produces itself
+results:
+  - atoms: ["foo"]
+profile: Kernel

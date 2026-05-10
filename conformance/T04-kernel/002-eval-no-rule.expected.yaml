@@ -1,0 +1,4 @@
+# §06.4.4 — no equation matches → NotReducible
+results:
+  - atoms: ["NotReducible"]
+profile: Kernel

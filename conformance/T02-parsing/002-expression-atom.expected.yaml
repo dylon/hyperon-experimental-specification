@@ -1,0 +1,4 @@
+# §02.1 — expression atom produced by parenthesized sequence
+results:
+  - atoms: ["(a b c)"]
+profile: Kernel

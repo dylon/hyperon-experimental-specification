@@ -1,0 +1,4 @@
+# §08 — type of empty atom
+results:
+  - atoms: ["%Undefined%"]
+profile: Core

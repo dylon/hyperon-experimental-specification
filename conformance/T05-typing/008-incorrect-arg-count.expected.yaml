@@ -1,0 +1,3 @@
+errors:
+  - '(Error (f x) IncorrectNumberOfArguments)'
+profile: Core

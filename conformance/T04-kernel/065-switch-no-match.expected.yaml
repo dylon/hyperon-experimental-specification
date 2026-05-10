@@ -1,0 +1,4 @@
+# No match → Empty → filtered out
+results:
+  - atoms: []
+profile: Core

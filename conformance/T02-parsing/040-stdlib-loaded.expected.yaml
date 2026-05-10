@@ -1,0 +1,4 @@
+# §10.10 — stdlib auto-loaded
+results:
+  - atoms: ["3"]
+profile: Core

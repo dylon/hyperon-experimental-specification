@@ -1,0 +1,4 @@
+# §01 — 1_000 is a Symbol (no digit-separator support)
+results:
+  - atoms: ["Symbol"]
+profile: Kernel

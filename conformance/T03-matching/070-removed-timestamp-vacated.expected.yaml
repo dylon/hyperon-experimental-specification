@@ -1,0 +1,13 @@
+# spec-3.0 §5.10.1
+# After removing x, the remaining atoms (w, y, z) preserve insertion
+# order with no gap.
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["(w y z)"]
+    order_significant: true
+profile: Kernel

@@ -1,0 +1,4 @@
+# §15.5 — assertAlphaEqualToResult: (foo $x) ≡α literal ((foo $y))
+results:
+  - atoms: ["()"]
+profile: Core

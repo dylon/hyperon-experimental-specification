@@ -1,0 +1,4 @@
+# §01.4.5 §02.3 — ! at start of directive is recognized as eval-directive marker
+results:
+  - atoms: ["3"]
+profile: Kernel

@@ -1,0 +1,4 @@
+# §16.2 — negative test for format args bad shape; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

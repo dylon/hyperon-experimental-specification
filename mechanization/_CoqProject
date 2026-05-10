@@ -1,0 +1,18 @@
+-Q . MeTTa
+Atoms.v
+Bindings.v
+Grounded.v
+Matching.v
+Spaces.v
+Modules.v
+Kernel.v
+Bisimilarity.v
+Interpreter.v
+Types.v
+Determinism.v
+PlanOrder.v
+Turing.v
+TypeSoundness.v
+Adequacy.v
+Distributed.v
+Examples/SmallSubLang.v

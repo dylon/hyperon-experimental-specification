@@ -1,0 +1,8 @@
+# §17.1 — random-seed-deterministic-int
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["526"]
+profile: Full
+features:
+  - random

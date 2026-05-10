@@ -1,0 +1,4 @@
+# §01.4.2 — unclosed string is a parse error
+errors: ['parse error: Unclosed String Literal']
+terminates: false
+profile: Kernel

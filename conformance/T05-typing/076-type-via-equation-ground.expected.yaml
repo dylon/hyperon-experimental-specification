@@ -1,0 +1,4 @@
+# §08 — get-type on the result of a user-defined equation
+results:
+  - atoms: ["%Undefined%"]
+profile: Core

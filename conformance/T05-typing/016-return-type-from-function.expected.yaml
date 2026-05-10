@@ -1,0 +1,6 @@
+# Return type inferred from function application
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["Number"]
+profile: Core

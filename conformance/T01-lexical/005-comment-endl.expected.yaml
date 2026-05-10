@@ -1,0 +1,4 @@
+# §01.3 — comment at end-of-line terminator is correctly bounded
+results:
+  - atoms: ["(a 5)"]
+profile: Kernel

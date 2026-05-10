@@ -1,0 +1,4 @@
+# §04.3 M-VAR-ATOM — variable binds to grounded
+results:
+  - atoms: ["42"]
+profile: Core

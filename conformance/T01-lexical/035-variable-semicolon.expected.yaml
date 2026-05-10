@@ -1,0 +1,14 @@
+# §01.4.3, §A.4 — variable names include `;` as an ordinary body char.
+# The meta-type of the variable $foo;bar is `Variable`.
+results:
+  - atoms: ['()']
+    order_significant: false
+  - atoms: ['()']
+    order_significant: false
+  - atoms: ['Variable']
+    order_significant: false
+stdout: ""
+stderr: ""
+errors: []
+terminates: true
+profile: Kernel

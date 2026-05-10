@@ -1,0 +1,155 @@
+Bisimulation Proof Structure: Mirror Diagram
+==============================================
+
+A bisimulation proof verifies that two transition systems
+(I and HE) compute observably-equivalent results. The proof is
+structured as a "mirror": each step on one side has a matching
+step (or multi-step) on the other side, and the two sides remain
+related at every point.
+
+
+    I-side configurations          HE-side configurations
+    ─────────────────────          ──────────────────────
+
+         c_I_0  ───R───  c_HE_0           ◄──  R.1: initial agreement
+           │                │
+       step_I            step_HE
+           │                │
+           ▼                ▼
+         c_I_1  ───R───  c_HE_1           ◄──  R.2: step matching
+           │                │                       (in both directions)
+       step_I            step_HE
+           │                │
+           ▼                ▼
+         c_I_2  ───R───  c_HE_2
+           │                │
+           ⋮                ⋮
+           ▼                ▼
+         c_I_n  ───R───  c_HE_n           ◄──  R.4: termination
+           │                │                       (both final iff
+        (final)          (final)                    R-related is_final)
+                                                    ◄──  R.3: observables
+                                                          coincide
+
+      observe(c_I_n) =multi-set observe(c_HE_n)
+
+
+────────────────────────────────────────────────────────────────────────
+Anatomy of one step (R.2-FORWARD case)
+────────────────────────────────────────────────────────────────────────
+
+The reader must show: for every step on the I-side, there is a
+matching step (or multi-step) on the HE-side preserving R.
+
+Concrete example: the kernel's E-EVAL-QUERY rule.
+
+    I-side                                 HE-side
+    ──────                                 ───────
+
+    Plan: ⟨(eval foo), s⟩ :: P_rest         Plan: ⟨(eval foo), s⟩ :: P_rest
+    Finished: F                              Finished: F
+    Space: Σ_with_(foo bar)                  Space: Σ_with_(foo bar)
+
+    ┌──────────────────────────┐  ─R─  ┌──────────────────────────┐
+    │  c_I  =  ⟨…⟩             │       │  c_HE =  ⟨…⟩             │
+    └──────────────────────────┘       └──────────────────────────┘
+                │                                  │
+       step_I (Step_I_Eval_Query)        step_HE (Step_Eval_Query)
+                │                                  │
+                ▼                                  ▼
+    ┌──────────────────────────┐       ┌──────────────────────────┐
+    │  c_I'  =  ⟨…⟩            │  ─R'─ │  c_HE' = ⟨…⟩             │
+    └──────────────────────────┘       └──────────────────────────┘
+
+    Plan: (apply_subst s' bar) :: P_rest    Plan: (apply_subst s' bar) :: P_rest
+    where s' is from query_space matching
+
+
+When the I-side and HE-side rules are *identical* (most cases),
+R-preservation is trivial — both sides produce the same
+configuration up to applied-atom equality, and `R_mini_refl`
+discharges R'. Substantive cases occur where I and HE differ
+(e.g. Step_I_Chain_Cont vs. Step_Chain_Cont in BISIM-MINI).
+
+
+────────────────────────────────────────────────────────────────────────
+The `applied` abstraction
+────────────────────────────────────────────────────────────────────────
+
+R compares plan elements through the `applied` projection:
+
+    applied : (atom × subst_list) → atom
+    applied ⟨a, θ⟩ = apply_subst θ a
+
+The picture:
+
+         I-side plan element              HE-side plan element
+         ───────────────────              ────────────────────
+
+           ⟨a_I, θ_I⟩                       ⟨a_HE, θ_HE⟩
+                │                                │
+            applied                          applied
+                │                                │
+                ▼                                ▼
+          apply_subst θ_I a_I  ≡α  apply_subst θ_HE a_HE
+
+
+This is the key abstraction that lets implementations differ in
+their internal binding representations while still being
+bisimilar: the *post-substitution* atom is what's observable, not
+the bindings table itself.
+
+
+────────────────────────────────────────────────────────────────────────
+Where the FFI axioms ride
+────────────────────────────────────────────────────────────────────────
+
+The forward direction's "match the rule" step uses the FFI axioms
+(eq_gnd_*, gv_match_eq_compat) when the case involves a Gnd × Gnd
+matching. Specifically:
+
+    Step_I_Eval_Query premise:                Step_Eval_Query premise:
+    results = query_space sp a                results = query_space sp a
+
+      ┌────────────────────────┐                ┌────────────────────────┐
+      │ uses Matching.v's      │                │ uses Matching.v's      │
+      │ match_atoms_fuel       │                │ match_atoms_fuel       │
+      │ on each (pattern,      │                │ on each (pattern,      │
+      │ atom) pair in sp       │                │ atom) pair in sp       │
+      └─────────┬──────────────┘                └─────────┬──────────────┘
+                │                                          │
+                ▼                                          ▼
+      ┌────────────────────────┐                ┌────────────────────────┐
+      │ Gnd × Gnd case calls   │                │ Gnd × Gnd case calls   │
+      │ gv_eq g₁ g₂            │  ←── same ──►  │ gv_eq g₁ g₂            │
+      │ (axiom: eq_gnd_refl,   │                │ (axiom: eq_gnd_refl,   │
+      │  eq_gnd_sym, etc.)     │                │  eq_gnd_sym, etc.)     │
+      └────────────────────────┘                └────────────────────────┘
+
+
+Both sides invoke the same `gv_eq` parameter; therefore both sides
+agree on which `(pattern, atom)` pairs match, therefore the same
+`results` list is produced, therefore the post-step plans agree —
+this is what makes Step_I_Eval_Query ≅ Step_Eval_Query under R.
+
+
+────────────────────────────────────────────────────────────────────────
+Backward direction
+────────────────────────────────────────────────────────────────────────
+
+The backward direction is the symmetric obligation: every step on
+the HE side has a matching multi-step on the I side. The picture
+is the mirror of the forward picture above; the same applied-atom
+abstraction and FFI-axiom plumbing apply.
+
+For the BISIM-MINI worked example, the backward direction is
+*conditional* on a freshness invariant `wf_config` because
+Step_Chain_Cont (HE) can fire on bindings that Step_I_Chain_Cont
+cannot match (when the chain variable is non-fresh). Programs
+produced by the spec-conformant parser always satisfy `wf_config`,
+so the conditional is met in practice.
+
+For a vendor proof, whether the backward direction is conditional
+depends on which kernel rules I diverges from. If I is a strict
+refinement of HE (every I-step is also an HE-step), the backward
+direction may need a similar wf_config-style precondition.

@@ -1,0 +1,4 @@
+# §11 — if-decons-expr falls through to else-branch for ()
+results:
+  - atoms: ["empty"]
+profile: Core

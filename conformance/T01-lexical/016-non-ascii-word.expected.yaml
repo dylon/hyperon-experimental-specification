@@ -1,0 +1,4 @@
+# §01.4.4 — Non-ASCII word content allowed
+results:
+  - atoms: ["ж"]
+profile: Kernel

@@ -1,0 +1,11 @@
+# §12.4 — negative index produces Error atom.
+results:
+  - atoms:
+      - '(Error (index-atom (a b c) -1) "Index is out of bounds")'
+    order_significant: false
+stdout: ""
+stderr: ""
+errors:
+  - '(Error (index-atom (a b c) -1) "Index is out of bounds")'
+terminates: true
+profile: Core

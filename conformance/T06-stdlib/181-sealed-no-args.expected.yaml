@@ -1,0 +1,4 @@
+# §11.6 — negative test for sealed no args; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

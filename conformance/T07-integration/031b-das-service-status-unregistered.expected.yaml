@@ -1,0 +1,13 @@
+# Spec: §17.4 das-service-status! ServiceNotRegistered path.
+# HE 0.2.10 emits the 3-element message-prefix Error per §E.9.2(N);
+# spec-3.0.5 prefers the 4-element ServiceNotRegistered form (§C.7f).
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["(Error (das-service-status! nonexistent-service) \"ServiceNotRegistered: nonexistent-service\")"]
+profile: Full
+features: [das]
+tags:
+  - das
+  - das-network-light
+  - error-path

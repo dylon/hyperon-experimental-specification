@@ -1,0 +1,4 @@
+# §15.3 — assertEqualToResult: (+ 1 2) ≡ literal (3)
+results:
+  - atoms: ["()"]
+profile: Core

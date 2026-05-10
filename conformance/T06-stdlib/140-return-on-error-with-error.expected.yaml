@@ -1,0 +1,4 @@
+# §11 — return-on-error wraps the Error in a return form
+results:
+  - atoms: ["(return (Error foo BadType))"]
+profile: Core

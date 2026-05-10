@@ -1,0 +1,6 @@
+# spec-3.0 §3.3.2, §4.15
+# Variable ID in error atom is α-normalized for comparison.
+# The harness MUST canonicalize variable IDs before multiset comparison.
+results:
+  - atoms: ["%Undefined%"]
+profile: Kernel

@@ -1,0 +1,4 @@
+# §06.4.1 — eval on grounded executable
+results:
+  - atoms: ["3"]
+profile: Core

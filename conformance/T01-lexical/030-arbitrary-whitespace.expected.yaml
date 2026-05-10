@@ -1,0 +1,4 @@
+# §01.2 — arbitrary whitespace is collapsed to a separator
+results:
+  - atoms: ["3"]
+profile: Kernel

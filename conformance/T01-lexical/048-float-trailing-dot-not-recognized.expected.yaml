@@ -1,0 +1,4 @@
+# §01 — 1. (trailing dot, no fractional part) is a Symbol, not a Number
+results:
+  - atoms: ["Symbol"]
+profile: Kernel

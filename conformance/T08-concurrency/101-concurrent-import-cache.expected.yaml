@@ -1,0 +1,18 @@
+concurrency:
+  sub_profile: MT-Shared
+  threads: 2
+  scheduler: arbitrary
+  expected_outcome: exactly-one
+  multi_runner: true
+  cache_check:
+    module: some-module-shared
+    expected_load_count: 1
+results:
+  - directives:
+      - atoms: ["()"]
+profile: Full
+tags:
+  - concurrency
+  - sub-profile-mt
+  - multi-runner
+  - module-cache

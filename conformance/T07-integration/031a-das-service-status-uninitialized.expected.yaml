@@ -1,0 +1,11 @@
+# Spec: §17.4 das-service-status! pre-condition; §E.9.2(DD).
+# HE emits the singleton-init failure as a 3-element Error.
+results:
+  - atoms: ["()"]
+  - atoms: ["(Error (das-service-status! nonexistent-service) \"ServiceBusSingleton not initialized!\")"]
+profile: Full
+features: [das]
+tags:
+  - das
+  - das-no-network
+  - error-path

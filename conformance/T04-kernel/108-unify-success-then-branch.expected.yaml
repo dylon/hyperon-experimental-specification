@@ -1,0 +1,4 @@
+# §06.7 — unify success then branch
+results:
+  - atoms: ["yes"]
+profile: Kernel

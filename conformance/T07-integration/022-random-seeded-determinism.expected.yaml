@@ -1,0 +1,6 @@
+results:
+  - atoms: ["()"]
+  - atoms: ["True"]
+profile: Full
+tags:
+  - uses-rng

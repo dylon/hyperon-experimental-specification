@@ -1,0 +1,3 @@
+# + requires both to be Numbers
+tags: ["bad-arg-type-or-norreduce"]
+profile: Core

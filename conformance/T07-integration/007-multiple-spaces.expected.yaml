@@ -1,0 +1,9 @@
+# Independent spaces have independent contents
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["red"]
+  - atoms: ["blue"]
+profile: Core

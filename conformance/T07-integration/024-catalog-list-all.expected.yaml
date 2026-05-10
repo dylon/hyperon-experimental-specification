@@ -1,0 +1,7 @@
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+profile: Full
+tags:
+  - catalog
+  - pkg_mgmt-required

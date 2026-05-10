@@ -1,0 +1,4 @@
+# y has type String, foo expects Number
+errors:
+  - "(Error (foo y) (BadArgType 0 Number String))"
+profile: Core

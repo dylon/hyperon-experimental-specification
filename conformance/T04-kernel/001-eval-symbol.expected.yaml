@@ -1,0 +1,5 @@
+# §06.4.4 — eval queries space for equations
+results:
+  - atoms: []
+  - atoms: ["Bar"]
+profile: Kernel

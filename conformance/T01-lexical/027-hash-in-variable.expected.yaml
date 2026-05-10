@@ -1,0 +1,4 @@
+# §01.4.3 — '#' inside variable is a syntax error
+errors: ["'#' char is reserved for internal usage"]
+terminates: false
+profile: Kernel

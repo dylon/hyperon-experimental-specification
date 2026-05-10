@@ -1,0 +1,5 @@
+# §01.4.5 — inside an expression, !bar is a single WORD token
+# The result depends on whether !bar has a rewrite rule; with no rule, it stays as-is
+results:
+  - atoms: ["(!bar)"]
+profile: Kernel

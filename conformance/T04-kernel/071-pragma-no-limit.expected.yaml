@@ -1,0 +1,5 @@
+# max-stack-depth 0 disables check
+results:
+  - atoms: []
+  - atoms: ["3"]
+profile: Core

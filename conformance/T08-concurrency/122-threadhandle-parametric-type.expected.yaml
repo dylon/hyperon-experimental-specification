@@ -1,0 +1,12 @@
+concurrency:
+  sub_profile: MT-Shared
+  threads: 2
+  expected_outcome: exact
+results:
+  - atoms: ["()"]
+  - atoms: ["(ThreadHandle Number)"]
+  - atoms: ["42"]
+profile: Full
+tags:
+  - concurrency
+  - sub-profile-mt

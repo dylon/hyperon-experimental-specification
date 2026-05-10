@@ -1,0 +1,14 @@
+concurrency:
+  sub_profile: MT-Shared
+  threads: 3
+  scheduler: arbitrary
+  expected_outcome: exact
+results:
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["5"]
+profile: Full
+sub_profile: MT-Shared
+tags:
+  - concurrency
+  - sub-profile-mt-shared

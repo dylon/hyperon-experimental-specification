@@ -1,0 +1,3 @@
+results:
+  - atoms: ["(-> A B C D)"]
+profile: Core

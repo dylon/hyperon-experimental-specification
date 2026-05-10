@@ -1,0 +1,14 @@
+concurrency:
+  sub_profile: ST
+  threads: 1
+  scheduler: deterministic
+  expected_outcome: exact
+results:
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["7"]
+profile: Full
+sub_profile: ST
+tags:
+  - concurrency
+  - sub-profile-st

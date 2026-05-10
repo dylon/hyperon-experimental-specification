@@ -1,0 +1,5 @@
+# §13.5 — isnan-math: 0.0 is finite (False); 0/0 is NaN (True)
+results:
+  - atoms: ["False"]
+  - atoms: ["True"]
+profile: Core

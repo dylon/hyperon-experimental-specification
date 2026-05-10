@@ -1,0 +1,4 @@
+# §06.7 — unify fail else branch
+results:
+  - atoms: ["no"]
+profile: Kernel

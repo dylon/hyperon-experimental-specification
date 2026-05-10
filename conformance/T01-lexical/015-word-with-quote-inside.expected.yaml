@@ -1,0 +1,4 @@
+# §01.4.4 — " permitted inside word (not at start). HE may treat as a single word.
+# This test is implementation-observational.
+tags: ["implementation-dependent-tokenization"]
+profile: Kernel

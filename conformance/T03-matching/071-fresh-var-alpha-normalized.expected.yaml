@@ -1,0 +1,7 @@
+# spec-3.0 §4.15
+# Both calls produce %Undefined% (no error in HE for unbound-var
+# get-type); both result expressions α-normalize identically.
+results:
+  - atoms: ["%Undefined%"]
+  - atoms: ["%Undefined%"]
+profile: Kernel

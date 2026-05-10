@@ -1,0 +1,4 @@
+# §06.10 — function bad shape no arg
+results:
+  - atoms: ["caught"]
+profile: Kernel

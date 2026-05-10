@@ -1,0 +1,4 @@
+# ! at directive position with whitespace around
+results:
+  - atoms: ["3"]
+profile: Core

@@ -1,0 +1,16 @@
+# add-atom returns () (unit), regardless of what atom was added.
+# match(&s Empty $x) returns Empty (the matched atom itself) since
+# $x binds to Empty. Empty is filtered ONLY at top-level directive
+# return (§10.4); here it is returned from a match operation.
+# Note: for the second match (with pattern $y), Empty MAY be filtered
+# from the top-level directive result depending on whether $y binds to
+# Empty explicitly.
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["Empty"]
+  - atoms: ["(foo)"]
+    order_significant: false
+profile: Core
+tags: ["kernel", "empty", "special-atoms", "space"]

@@ -1,0 +1,4 @@
+# §03 — get metatype symbol
+results:
+  - atoms: ["Symbol"]
+profile: Core

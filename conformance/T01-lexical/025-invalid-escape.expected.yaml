@@ -1,0 +1,3 @@
+errors: ['parse error: Invalid escape sequence']
+terminates: false
+profile: Kernel

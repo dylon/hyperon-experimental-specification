@@ -1,0 +1,4 @@
+# §11 — case-with-multiple-patterns
+results:
+  - atoms: ["two"]
+profile: Core

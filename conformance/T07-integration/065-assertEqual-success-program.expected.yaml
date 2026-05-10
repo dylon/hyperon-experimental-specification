@@ -1,0 +1,4 @@
+# §15 — assertEqual-success-program
+results:
+  - atoms: ["()"]
+profile: Core

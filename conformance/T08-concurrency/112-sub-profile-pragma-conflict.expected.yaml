@@ -1,0 +1,9 @@
+concurrency:
+  sub_profile: MT-Shared
+  threads: 1
+  expected_outcome: exact
+errors: ["(Error (pragma! sub-profile ST) SubProfileManifestConflict)"]
+profile: Full
+tags:
+  - concurrency
+  - sub-profile-mt

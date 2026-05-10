@@ -1,0 +1,4 @@
+# §06.15
+# The return is the grounded atom wrapping the current space; print form is implementation-defined.
+tags: ["context-space-print-implementation-specific"]
+profile: Kernel

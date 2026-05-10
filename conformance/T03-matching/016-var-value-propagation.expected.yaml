@@ -1,0 +1,4 @@
+# Same variable on left matches both; both must equal 1
+results:
+  - atoms: ["1"]
+profile: Kernel

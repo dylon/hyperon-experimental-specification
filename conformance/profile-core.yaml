@@ -1,0 +1,112 @@
+# MeTTa Conformance Profile Manifest — Core
+#
+# Spec reference: §20.4 (manifest schema).
+# Consumed by: verification/conformance_harness/harness.py:load_expected_failures.
+#
+# The Core profile adds §11–§16 and tests T05–T06 over Kernel.
+# expected_failures below tracks HE 0.2.10 divergences from
+# spec-3.0.5 measured empirically by the extended harness.
+
+profile: Core
+
+notes: |
+  Core inherits Kernel's expected_failures (T01-lexical entries
+  below) plus T05-typing and T06-stdlib divergences. Many T05
+  failures stem from HE's relaxed get-type behaviour (returns
+  `Atom`/`%Undefined%` where spec expects more specific synthesis);
+  many T06 failures stem from §E.9.2 message-text vs. code-atom
+  Error format and HE's silent-on-bare-value behaviour mirroring
+  T01.
+
+expected_failures:
+  # ----- T01-lexical (inherited from Kernel) -----
+  - T01-lexical/006-string-basic
+  - T01-lexical/007-string-escape-newline
+  - T01-lexical/008-string-escape-tab
+  - T01-lexical/009-string-escape-backslash
+  - T01-lexical/010-string-hex-valid
+  - T01-lexical/011-string-unicode
+  - T01-lexical/012-variable-simple
+  - T01-lexical/013-variable-complex-name
+  - T01-lexical/016-non-ascii-word
+  - T01-lexical/017-non-ascii-variable
+  - T01-lexical/023-string-with-special-chars
+  - T01-lexical/024-unclosed-string
+  - T01-lexical/025-invalid-escape
+  - T01-lexical/026-hex-escape-out-of-range
+  - T01-lexical/027-hash-in-variable
+  - T01-lexical/028-unbalanced-close-paren
+  - T01-lexical/031-variable-hash-error
+  - T01-lexical/033-bare-sigil
+  - T01-lexical/036-variable-print-roundtrip
+
+  # ----- T05-typing — get-type / synthesis divergences -----
+  - T05-typing/001-type-declaration
+  - T05-typing/006-function-type
+  - T05-typing/007-bad-arg-type
+  - T05-typing/009-undefined-type-permissive
+  - T05-typing/010-polymorphic-id
+  - T05-typing/011-metatype-on-expression
+  - T05-typing/015-no-type-empty
+  - T05-typing/016-return-type-from-function
+  - T05-typing/017-bad-arg-type-error
+  - T05-typing/018-bad-type-cast-direct
+  - T05-typing/021-polymorphic-variable
+  - T05-typing/022-nested-function-types
+  - T05-typing/023-undefined-passthrough
+  - T05-typing/024-atom-subsumes-anything
+  - T05-typing/025-type-nat
+  - T05-typing/026-error-has-errortype
+  - T05-typing/027-expression-meta-match
+  - T05-typing/028-type-via-equation
+  - T05-typing/029-dependent-type-toy
+  - T05-typing/030-kind-type
+  - T05-typing/031-recursive-type
+  - T05-typing/032-multiple-types
+  - T05-typing/034-function-type-composition
+  - T05-typing/039-variable-no-synth
+  - T05-typing/040-tuple-typing
+  - T05-typing/041-get-type-ill-typed
+  - T05-typing/043-type-check-auto-pragma
+  - T05-typing/045-arrow-subtyping-contravariant
+  - T05-typing/046-unit-type-is-arrow-one
+  - T05-typing/048-unit-type-vs-arrow
+  # §E.9.2(K): ErrorDescription declaration omission
+  - T05-typing/049-error-description-declared
+  - T05-typing/053-type-cast-multi-alt
+  - T05-typing/054-synthesis-order-left-to-right
+  - T05-typing/055-synthesis-parallel-suppression
+  - T05-typing/056-synthesis-multi-alt
+
+  # ----- T06-stdlib — message-text vs code-atom Error divergences -----
+  - T06-stdlib/025-index-negative
+  - T06-stdlib/035-assertEqual-fail
+  - T06-stdlib/043-min-atom
+  - T06-stdlib/044-max-atom
+  - T06-stdlib/049-remove-atom
+  - T06-stdlib/050-get-atoms
+  - T06-stdlib/054-println
+  - T06-stdlib/060-sort-strings
+  - T06-stdlib/072-trunc-math
+  - T06-stdlib/080-if-error-op
+  - T06-stdlib/081-string-literal-escape
+  - T06-stdlib/082-unique-preserves-order
+  - T06-stdlib/083-index-out-of-bounds
+  - T06-stdlib/084-trace-side-effect
+  - T06-stdlib/086-collapse-bind-round-trip
+  - T06-stdlib/087-sealed-op
+  - T06-stdlib/088-capture-op
+  - T06-stdlib/089-doc-formatter
+  - T06-stdlib/090-arith-types-check
+  - T06-stdlib/092-complex-conditional
+  - T06-stdlib/095-filter-bool-predicate
+  - T06-stdlib/102-pragma-negative-depth-error
+  - T06-stdlib/104-state-monad
+  - T06-stdlib/105-pow-math-integer-too-big
+  - T06-stdlib/112-underscore-helpers-reserved
+  - T06-stdlib/113-get-type-no-type
+  - T06-stdlib/114-index-atom-negative
+  - T06-stdlib/115-println-string
+  - T06-stdlib/116-equal-cross-type
+  - T06-stdlib/117-if-empty-removed
+  - T06-stdlib/200-collapse-get-atoms-order

@@ -1,0 +1,9 @@
+# Both registrations of (= (leaf) a) fire independently; collapse
+# MUST preserve the two occurrences as a two-element expression.
+# Conforming implementations MUST NOT deduplicate independent
+# derivations of the same binding.
+results:
+  - atoms: ["(a a)"]
+    order_significant: false
+profile: Core
+tags: ["matching", "multiset", "collapse", "multiplicity"]

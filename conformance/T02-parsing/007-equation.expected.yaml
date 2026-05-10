@@ -1,0 +1,5 @@
+# §02.6 — (= head body) defines a rewrite rule
+results:
+  - atoms: []
+  - atoms: ["6"]
+profile: Kernel

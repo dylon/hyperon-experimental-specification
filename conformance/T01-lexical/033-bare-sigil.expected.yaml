@@ -1,0 +1,19 @@
+# The bare $ produces a Variable atom. Two textual bare $ tokens
+# are distinct variables under α-equivalence check (=alpha returns False
+# because they are distinct variables after freshening).
+# However, implementations MAY identify parser-time bare $ tokens (both
+# have ID=0 and empty name), in which case =alpha returns True.
+# Both interpretations are spec-permitted under §03.3.
+alternatives:
+  - results:
+      - atoms: ["Variable"]
+      - atoms: ["True"]
+    errors: []
+    terminates: true
+  - results:
+      - atoms: ["Variable"]
+      - atoms: ["False"]
+    errors: []
+    terminates: true
+profile: Kernel
+tags: ["lexical", "variable", "bare-sigil", "alternatives"]

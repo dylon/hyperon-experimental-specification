@@ -1,0 +1,15 @@
+# The collapse-bind yields a Bindings grounded atom bundling both
+# alternatives. When $y drops at the chain boundary, free-variable
+# traversal must recurse into the Bindings and either rename or
+# substitute references to $y. The exact rendered form of the
+# bindings set is implementation-defined; conformance is checked by
+# absence of dangling references, which a comparator inspects
+# structurally. This test is marked informational for the
+# automated harness pending the helper needed to inspect the
+# bindings grounded atom's content.
+tags:
+  - "informational"
+results:
+  - atoms: []
+profile: Kernel
+order_significant: false

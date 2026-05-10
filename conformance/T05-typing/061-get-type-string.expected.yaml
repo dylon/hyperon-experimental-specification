@@ -1,0 +1,4 @@
+# §16 — get type string
+results:
+  - atoms: ["String"]
+profile: Core

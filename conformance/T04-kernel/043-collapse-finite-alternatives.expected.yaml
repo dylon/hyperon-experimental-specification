@@ -1,0 +1,6 @@
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["(1 2)"]
+    order_significant: false
+profile: Core

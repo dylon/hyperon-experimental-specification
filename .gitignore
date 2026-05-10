@@ -1,0 +1,60 @@
+# --- Rocq/Coq build artifacts (mechanization/) ---
+# Produced by coq_makefile + coqc; cleaned by `make clean`.
+*.vo
+*.vok
+*.vos
+*.glob
+.*.aux
+Makefile.coq
+Makefile.coq.conf
+.Makefile.coq.d
+.lia.cache
+.nia.cache
+
+# --- Python artifacts (verification/) ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# --- Benchmark / profiling outputs ---
+.benchmarks/
+perf.data
+perf.data.old
+*.profraw
+*.profdata
+
+# --- Logs & scratch ---
+*.log
+*.tmp
+
+# --- Editor / IDE metadata ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.#*
+\#*\#
+
+# --- OS metadata ---
+.DS_Store
+Thumbs.db
+
+# -- Vim temporary files --
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-v][a-z]
+[._]sw[a-p]
+*.un~
+Session.vim
+
+# -- Emacs temporary files --
+*~
+\#*\#
+.\#*

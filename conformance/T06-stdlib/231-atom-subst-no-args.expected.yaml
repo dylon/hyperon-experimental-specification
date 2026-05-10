@@ -1,0 +1,4 @@
+# §12.5 — negative test for atom subst no args; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

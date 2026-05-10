@@ -1,0 +1,7 @@
+# §17.2 — fileio-open-nonexistent-raises
+results:
+  - atoms: ["()"]
+  - atoms: ["caught-no-such-file"]
+profile: Full
+features:
+  - fileio

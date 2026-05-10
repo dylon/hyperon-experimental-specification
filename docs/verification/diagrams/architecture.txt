@@ -1,0 +1,143 @@
+MeTTa Rocq Mechanization — Layer Architecture
+=================================================
+
+Files compile bottom-up; each layer depends only on layers below.
+Arrows show "imports / consumes" relationships.
+
+
+    ┌──────────────────────────────────────────────────────────┐
+    │  Layer 6: Worked example (verifies layers 1–5)           │
+    │  ┌────────────────────────────────────────────────────┐  │
+    │  │  Examples/SmallSubLang.v                           │  │
+    │  │  (BISIM-MINI: step_I, R_mini, R.1–R.4 proofs,      │  │
+    │  │   wf_config invariant, bisim_I_mini_HE_mini_       │  │
+    │  │   unconditional)                                   │  │
+    │  └────────────────────────────────────────────────────┘  │
+    └────────────────────────┬─────────────────────────────────┘
+                             │
+                             ▼
+    ┌──────────────────────────────────────────────────────────┐
+    │  Layer 5: Meta-theorems (Qed consumers of cited axioms)  │
+    │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐     │
+    │  │Determ-   │ │PlanOrder │ │TypeSound-│ │ Adequacy │     │
+    │  │inism.v   │ │   .v     │ │  ness.v  │ │   .v     │     │
+    │  ├──────────┤ ├──────────┤ ├──────────┤ ├──────────┤     │
+    │  │determin- │ │plan_     │ │type_     │ │operatio- │     │
+    │  │ism_mod_  │ │order_    │ │safety    │ │nal_compl-│     │
+    │  │perm      │ │observ-   │ │type_pres-│ │eteness   │     │
+    │  │          │ │able      │ │ervation_ │ │          │     │
+    │  │          │ │          │ │multistep │ │          │     │
+    │  └──────────┘ └──────────┘ └──────────┘ └──────────┘     │
+    │                                         ┌──────────┐     │
+    │                                         │ Turing.v │     │
+    │                                         ├──────────┤     │
+    │                                         │turing_   │     │
+    │                                         │complete  │     │
+    │                                         └──────────┘     │
+    └────────────────────────┬─────────────────────────────────┘
+                             │
+                             ▼
+    ┌──────────────────────────────────────────────────────────┐
+    │  Layer 4: §08 type system, §07 interpreter, μ            │
+    │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐    │
+    │  │   Types.v    │  │Interpreter.v │  │  Modules.v   │    │
+    │  │              │  │              │  │              │    │
+    │  │ synthesize   │  │ top_config   │  │ module_ctx   │    │
+    │  │ check        │  │ step_top     │  │ pragma_table │    │
+    │  │ subtype      │  │ M_METTA_*    │  │ pragma_lookup│    │
+    │  │ type_match   │  │ M_PRAGMA_*   │  │ pragma_set   │    │
+    │  │ is_func      │  │ meta_type    │  │              │    │
+    │  └──────────────┘  └──────────────┘  └──────────────┘    │
+    └────────────────────────┬─────────────────────────────────┘
+                             │
+                             ▼
+    ┌──────────────────────────────────────────────────────────┐
+    │  Layer 3: §06 Kernel SOS                                 │
+    │  ┌────────────────────────────────────────────────────┐  │
+    │  │  Kernel.v                                          │  │
+    │  │  config = ⟨P, F, Σ⟩  (3-tuple per spec-3.0.4)      │  │
+    │  │  step : config → config → Prop  (~25 rules)        │  │
+    │  │  Step_Eval_Query    Step_Eval_NoRed    Step_Eval_  │  │
+    │  │  Step_Chain_Start   Step_Chain_Cont    Gnd         │  │
+    │  │  Step_Unify_Match   Step_Unify_NoMatch …           │  │
+    │  │  step_star (refl-trans closure)                    │  │
+    │  └────────────────────────────────────────────────────┘  │
+    └────────────────────────┬─────────────────────────────────┘
+                             │
+                             ▼
+    ┌──────────────────────────────────────────────────────────┐
+    │  Layer 2: §04 matching, §05 spaces                       │
+    │  ┌──────────────┐  ┌──────────────┐                      │
+    │  │  Matching.v  │  │   Spaces.v   │                      │
+    │  ├──────────────┤  ├──────────────┤                      │
+    │  │match_atoms   │  │ space        │                      │
+    │  │match_atoms_  │  │ query_space  │                      │
+    │  │  set         │  │ add_atom     │                      │
+    │  │match_atoms_  │  │ remove_atom  │                      │
+    │  │  gnd_refl /  │  │ replace_atom │                      │
+    │  │  sym / trans │  │              │                      │
+    │  │  / type_     │  │              │                      │
+    │  │  compat      │  │              │                      │
+    │  │  (consume    │  │              │                      │
+    │  │   FFI axioms)│  │              │                      │
+    │  └──────────────┘  └──────────────┘                      │
+    └────────────────────────┬─────────────────────────────────┘
+                             │
+                             ▼
+    ┌──────────────────────────────────────────────────────────┐
+    │  Layer 1: §03 atoms, §04 bindings, §18 FFI               │
+    │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐    │
+    │  │   Atoms.v    │  │  Bindings.v  │  │  Grounded.v  │    │
+    │  ├──────────────┤  ├──────────────┤  ├──────────────┤    │
+    │  │ atom         │  │ subst_list   │  │ gv_type      │    │
+    │  │ Sym Var Expr │  │ lookup       │  │ gv_eq    ★   │    │
+    │  │ Gnd          │  │ extend       │  │ gv_match     │    │
+    │  │ atom_eq_dec  │  │ apply_subst_ │  │ gv_has_      │    │
+    │  │ atom_strong_ │  │   fuel       │  │   custom_    │    │
+    │  │   ind        │  │ merge_extend │  │   match      │    │
+    │  │ canonicalize │  │ BindingsSet  │  │ execute      │    │
+    │  │ alpha_eq     │  │ acyclic_     │  │              │    │
+    │  │              │  │   subst      │  │ ★ 5 cited    │    │
+    │  │ grounded_    │  │ apply_subst_ │  │   FFI axioms │    │
+    │  │   value      │  │   extend_    │  │   here       │    │
+    │  │   (Param)    │  │   merge_eq   │  │              │    │
+    │  └──────────────┘  └──────────────┘  └──────────────┘    │
+    └──────────────────────────────────────────────────────────┘
+
+
+Build order (from `_CoqProject`):
+
+  Atoms → Bindings → Grounded → Matching → Spaces → Modules
+       → Kernel → Bisimilarity → Interpreter → Types
+       → Determinism → PlanOrder → Turing → TypeSoundness
+       → Adequacy → Examples/SmallSubLang
+
+
+Axiom locations and their consumers:
+
+  Grounded.v:
+    eq_gnd_refl       ──► Matching.v: match_atoms_gnd_refl
+    eq_gnd_sym        ──► Matching.v: match_atoms_gnd_sym
+    eq_gnd_trans      ──► Matching.v: match_atoms_gnd_trans
+    eq_gnd_congruent  ──► Matching.v: match_atoms_gnd_type_compat
+    gv_match_eq_      ──► Matching.v: match_atoms_set_eq_compat
+      compat
+
+  Determinism.v:
+    local_confluence  ──┐
+    newman_lemma      ──┴──► determinism_mod_perm
+
+  PlanOrder.v:
+    plan_order_       ──► plan_order_observable
+      independence
+
+  TypeSoundness.v:
+    type_preservation ──► type_preservation_multistep
+    type_progress     ──► type_safety
+
+  Adequacy.v:
+    adequacy_op_den   ──► operational_completeness
+
+  Turing.v:
+    tm_encoding_      ──► turing_complete
+      correct

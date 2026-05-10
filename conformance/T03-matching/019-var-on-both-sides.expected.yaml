@@ -1,0 +1,4 @@
+# $x binds to a, $y binds to b
+results:
+  - atoms: ["(a b)"]
+profile: Kernel

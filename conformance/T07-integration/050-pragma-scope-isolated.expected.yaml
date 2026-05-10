@@ -1,0 +1,10 @@
+# spec-3.0 §9.8.2 (Workstream D)
+# HE 0.2.10 stores pragmas in a runner-global table; this test passes
+# trivially on HE because the read sees what the set wrote. The
+# multi-module isolation is exercised by T07/051-053.
+#
+# A future spec-3.1 patch may strengthen this to a multi-module test.
+results:
+  - atoms: ["()"]
+  - atoms: ["off"]
+profile: Full

@@ -1,0 +1,4 @@
+# §12 — expr-construction-roundtrip
+results:
+  - atoms: ["(1 (2 3 4))"]
+profile: Core

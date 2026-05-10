@@ -1,0 +1,150 @@
+R.1–R.4 Bisimulation Proof Obligation Flow
+=============================================
+
+Goal: prove that an alternative implementation I bisimulates HE.
+
+A bisimulation between configurations of I (Conf_I) and HE
+(Conf_HE) is a relation R ⊆ Conf_I × Conf_HE satisfying four
+proof obligations:
+
+
+    ┌───────────────────────────────────────────────────────┐
+    │   GOAL: bisim_I_HE                                    │
+    │                                                       │
+    │   ∀ programs P,  observe(I, P) ≡ obs observe(HE, P)   │
+    └───────────────────────────────────────────────────────┘
+                            ▲
+                            │ derives from R via R.1–R.4
+                            │
+    ┌───────────────────────────────────────────────────────┐
+    │ The witness: simulation relation R ⊆ Conf_I × Conf_HE │
+    └───────────────────────────────────────────────────────┘
+
+Four proof obligations to discharge for R:
+
+    ┌───────────┐    ┌──────────┐    ┌───────────────┐    ┌──────────────┐
+    │ R.1 INIT  │    │ R.2 STEP │    │ R.3 OBS       │    │ R.4 TERM     │
+    │ Initial   │    │ Step     │    │ Observation   │    │ Termination  │
+    │ agreement │    │ matching │    │ compatibility │    │ preservation │
+    └──────┬────┘    └──────┬───┘    └──────┬────────┘    └──────┬───────┘
+           │                │               │                    │
+           │                │               │                    │
+    ───────┴────────────────┼───────────────┴────────────────────┴────────
+                            │
+                            ▼
+                    ┌──────────────────┐
+                    │  bisim_I_HE      │
+                    │  (final theorem) │
+                    └──────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────
+R.1 — Initial agreement
+────────────────────────────────────────────────────────────────────────
+
+Statement:    ∀ a, Σ.   R  (init_cfg_I a Σ)  (init_cfg_HE a Σ)
+
+Picture:
+                    init_cfg
+                       │
+              ┌────────┴────────┐
+              ▼                 ▼
+       init_cfg_I a Σ ───R─── init_cfg_HE a Σ
+
+
+────────────────────────────────────────────────────────────────────────
+R.2 — Step matching (forward + backward)
+────────────────────────────────────────────────────────────────────────
+
+R.2-FORWARD:    ∀ c_I c_HE c_I'.
+                  R c_I c_HE  →  step_I c_I c_I'  →
+                  ∃ c_HE'.  step_star c_HE c_HE'  ∧  R c_I' c_HE'
+
+R.2-BACKWARD:   ∀ c_I c_HE c_HE'.
+                  R c_I c_HE  →  step_HE c_HE c_HE'  →
+                  ∃ c_I'.  step_star_I c_I c_I'  ∧  R c_I' c_HE'
+
+Picture (forward):
+                                                step_I
+                                  c_I  ─────────────────►  c_I'
+                                   │                        │
+                                   R                        R
+                                   │                        │
+                                   ▼          step_star     ▼
+                                  c_HE ───────────────►  c_HE'
+
+Picture (backward): mirror of forward — every HE-step is matched
+                    by some I-multistep that preserves R.
+
+
+────────────────────────────────────────────────────────────────────────
+R.3 — Observation compatibility
+────────────────────────────────────────────────────────────────────────
+
+Statement:   ∀ c_I c_HE.   R c_I c_HE  →
+                            observable c_I  =  observable c_HE
+
+(Here `observable` extracts the multi-set of finished atoms,
+ modulo α-equivalence per spec §19.1.1; possibly extended with
+ side-effect stream agreement under sub-profile ST per §19.1.3.)
+
+Picture:
+                              R
+                  c_I ────────────── c_HE
+                   │                   │
+              observable          observable
+                   │                   │
+                   ▼                   ▼
+              { atoms_I }   ≡   { atoms_HE }    (multi-set equality)
+
+
+────────────────────────────────────────────────────────────────────────
+R.4 — Termination preservation
+────────────────────────────────────────────────────────────────────────
+
+Statement:   ∀ c_I c_HE.   R c_I c_HE  →
+                            ( is_final c_I  ↔  is_final c_HE )
+
+Where  is_final c  ⟺  cfg_plan c = []  (no further reductions).
+
+Picture:
+                              R
+                  c_I ────────────── c_HE
+                   │                   │
+                  is_final          is_final
+                   │                   │
+                   ▼                   ▼
+                  bool      ↔        bool
+
+
+────────────────────────────────────────────────────────────────────────
+Putting them together: bisim_I_HE
+────────────────────────────────────────────────────────────────────────
+
+Once R.1, R.2, R.3, R.4 are proven, the final bisimulation theorem
+follows by induction on the step sequence (using R.2 to transport
+R through each step, R.4 to align termination, R.3 to compare
+observables):
+
+    Theorem bisim_I_HE :
+      ∀ a Σ,
+        observable_run (init_cfg_I a Σ) =multi-set
+        observable_run (init_cfg_HE a Σ)
+
+In Coq this is a Lemma whose proof relies on the four R.x lemmas
+above plus standard transitive-closure induction.
+
+
+────────────────────────────────────────────────────────────────────────
+Worked example reference
+────────────────────────────────────────────────────────────────────────
+
+Each obligation has a corresponding theorem in
+mechanization/Examples/SmallSubLang.v:
+
+    R.1  ──►  simulation_R1_init
+    R.2  ──►  simulation_R2_step_match_forward,
+              simulation_R2_step_match_backward_fresh
+    R.3  ──►  simulation_R3_observe
+    R.4  ──►  simulation_R4_terminate
+    Final ──►  bisim_I_mini_HE_mini_unconditional

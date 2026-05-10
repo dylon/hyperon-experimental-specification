@@ -1,0 +1,4 @@
+# §01 — 1e2 is a Number (Grounded meta-type)
+results:
+  - atoms: ["Grounded"]
+profile: Kernel

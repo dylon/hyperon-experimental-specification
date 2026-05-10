@@ -1,0 +1,4 @@
+# §13.2 — integer division by zero
+errors:
+  - '(Error (/ 5 0) DivisionByZero)'
+profile: Core

@@ -1,0 +1,5 @@
+# §02.2 — bare atom at top level becomes an add-atom directive
+results:
+  - atoms: []
+  - atoms: ["(1 2)"]
+profile: Kernel

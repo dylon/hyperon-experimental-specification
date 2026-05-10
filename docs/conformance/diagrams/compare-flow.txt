@@ -1,0 +1,117 @@
+══════════════════════════════════════════════════════════════════════
+  Compare Flow — How `compare_results` Decides Pass / Fail
+══════════════════════════════════════════════════════════════════════
+
+   Source: docs/conformance/04-harness-architecture.md §4.7
+           and verification/conformance_harness/harness.py.
+
+
+    .expected.yaml                               target stdout
+         │                                           │
+         ▼                                           ▼
+   ┌──────────────────┐                  ┌──────────────────────────┐
+   │ load YAML        │                  │ parse_per_directive_     │
+   │ → expected: dict │                  │   stdout(stdout)         │
+   │                  │                  │ → List[List[str]]        │
+   │                  │                  │   (per-directive lines)  │
+   └────────┬─────────┘                  └────────────┬─────────────┘
+            │                                         │
+            ▼                                         ▼
+        ┌──────────────────────────────────────────────────┐
+        │  compare_results(expected,                       │
+        │                  actual_directives,              │
+        │                  actual_stderr)                  │
+        └──────────┬───────────────────────────────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────────────────────────────┐
+        │ STEP 1: Directive-count check                    │
+        │                                                  │
+        │ if len(actual_directives) ≠ len(expected_results)│
+        │   return (False, "result-count mismatch")        │
+        └──────────┬───────────────────────────────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────────────────────────────┐
+        │ STEP 2: Per-directive multiset match             │
+        │                                                  │
+        │ for i, (exp_dir, act_dir) in enumerate(...)      │
+        │     order_sig = exp_dir["order_significant"]     │
+        │                                                  │
+        │     exp_atoms = parse_atoms(exp_dir["atoms"])    │
+        │     act_atoms = parse_atoms(act_dir)             │
+        │                                                  │
+        │     # parse_atoms uses parser.py to produce      │
+        │     # tagged-tuple Atom representations.         │
+        │                                                  │
+        │     if not multiset_eq(exp_atoms, act_atoms,     │
+        │                  order_significant=order_sig):   │
+        │         return (False, "directive i mismatch")   │
+        └──────────┬───────────────────────────────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────────────────────────────┐
+        │ STEP 3: stdout/stderr/errors/termination         │
+        │                                                  │
+        │ TODO in current harness                          │
+        │ (not yet enforced beyond results comparison)     │
+        └──────────┬───────────────────────────────────────┘
+                   │
+                   ▼
+            return (True, "")
+
+
+   INSIDE multiset_eq(xs, ys, order_significant)
+   ──────────────────────────────────────────────
+
+        ┌──────────────────────────────────────────────────────┐
+        │  for x in xs:  cx_atom = canonicalize(x)             │
+        │  for y in ys:  cy_atom = canonicalize(y)             │
+        │                                                      │
+        │  # canonicalize renames (var, name, id) →            │
+        │  #     (var, "_", k) where k = left-to-right         │
+        │  #     traversal index of first occurrence           │
+        │                                                      │
+        │  if order_significant:                               │
+        │      return all(cx == cy for cx, cy in zip(...))     │
+        │             and len(xs) == len(ys)                   │
+        │  else:                                               │
+        │      cx = Counter(canonicalize(x) for x in xs)       │
+        │      cy = Counter(canonicalize(y) for y in ys)       │
+        │      return cx == cy                                 │
+        └──────────────────────────────────────────────────────┘
+
+   The Counter-based check is O(n) time and the heart of the
+   α-equivalence + multiset semantics of §19.1.
+
+
+   STATUS DECISION (in run_test)
+   ──────────────────────────────
+
+        passed?       expected_failure?         status
+        ──────        ─────────────────        ──────
+        true          —                        pass
+        false         test_id ∈ manifest's     expected_failure
+                      expected_failures
+        false         test_id ∉                fail
+                      expected_failures
+        skipped       —                        skip
+
+
+   FOUR DIAGNOSTIC REASONS (when status = fail)
+   ────────────────────────────────────────────
+
+   • "result-count mismatch: expected N1 directives, got N2"
+     — Directive-count check fails. Step 1 above.
+
+   • "directive i atoms mismatch: expected [...], got [...]"
+     — multiset_eq returned false on directive i. Step 2.
+
+   • "parse failure in directive i: <error>"
+     — parser.py threw on either expected (YAML) or actual (stdout).
+
+   • "timeout"
+     — RunResult.timed_out was true. Set in run_target before any
+       comparison.
+
+══════════════════════════════════════════════════════════════════════

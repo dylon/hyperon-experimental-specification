@@ -1,0 +1,6 @@
+results:
+  - atoms: ["(Error (register-module! 42) \"register-module! expects a file system path; use quotes if needed\")"]
+    order_significant: false
+profile: Full
+tags:
+  - pkg_mgmt-required

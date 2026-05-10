@@ -1,0 +1,105 @@
+══════════════════════════════════════════════════════════════════════
+  Reading Paths Through the MeTTa Specification
+══════════════════════════════════════════════════════════════════════
+
+   Three audiences, three concrete paths through the 28-file spec.
+   Source: docs/specification/02-reading-paths.md.
+
+
+   ENTRY POINT (everyone)
+   ───────────────────────
+   ┌────────────────────────────────────────────────────────────┐
+   │                  spec/00-preamble.md                       │
+   │                                                            │
+   │   §0.1 Audiences        §0.2 [N] vs [I]                    │
+   │   §0.3 Profiles         §0.4 Versioning                    │
+   │   §0.5 Notation ★       §0.10 Document conventions         │
+   │   §0.11 Per-op template                                    │
+   └─────────────────────────┬──────────────────────────────────┘
+                             │
+                             │ branch by role
+                             │
+       ┌─────────────────────┼─────────────────────┐
+       │                     │                     │
+       ▼                     ▼                     ▼
+   ╔═══════════╗      ╔════════════════╗      ╔═══════════════════╗
+   ║  Path A   ║      ║    Path B      ║      ║      Path C       ║
+   ║ Theorist  ║      ║  Implementer   ║      ║ Conformance-checker║
+   ╚═══════════╝      ╚════════════════╝      ╚═══════════════════╝
+       │                     │                     │
+       ▼                     ▼                     ▼
+
+   §03 atoms             §01 lexical             §19 bisimilarity ★
+       │                     │                       │
+       ▼                     ▼                       ▼
+   §04 matching ★        §02 syntax              §20 conformance
+       │                     │                       │
+       ▼                     ▼                       ▼
+   §06 kernel SOS ★      §03 atoms               §21.2 sub-profile
+       │                     │                       │
+       ▼                     ▼                       ▼
+   §08 type system       §04 matching ★          conformance/
+       │                     │                       │
+       ▼                     ▼                       ▼
+   §19 bisimilarity ★    §05 spaces              verification/
+       │                     │                       │
+       ▼                     ▼                       │
+   §D metamathematics    §06 kernel SOS ★            │
+       │                     │                       │
+       ▼                     ▼                       │
+   §G denotational       §07 top-level metta()       │
+       │                     │                       │
+       ▼                     ▼                       │
+   mechanization/        §09 modules                 │
+   docs/verification/        │                       │
+                             ▼                       │
+                         §10 runner                  │
+                             │                       │
+                             ▼                       │
+                         §11–§16 stdlib              │
+                             │                       │
+                             ▼                       │
+                         §17 builtin modules         │
+                             │                       │
+                             ▼                       │
+                         §18 grounded FFI            │
+                             │                       │
+                             ▼                       │
+                         Appendix C errors           │
+                             │                       │
+                             ▼                       │
+                         conformance/                │
+                             │                       │
+                             ▼                       │
+                         verification/────────────► [merge]
+                                                     │
+                                                     ▼
+                              ┌──────────────────────────────┐
+                              │  docs/verification/   for    │
+                              │  formal proof OR             │
+                              │  docs/conformance/    for    │
+                              │  empirical conformance       │
+                              └──────────────────────────────┘
+
+
+   TIME BUDGETS  (orientation only — your mileage will vary)
+   ─────────────
+       Path A (theorist):     ~12–16 h   for the chain through Appendix G.
+       Path B (implementer):  ~25–35 h   for Kernel-profile readiness.
+                              ~50+  h   for Full-profile readiness.
+       Path C (checker):      ~6–10 h    for ST/Kernel declaration.
+                              ~15+  h    for Full / MT-Shared.
+
+
+   COMMON PITFALLS
+   ───────────────
+   • Skip §00 conventions — every other section becomes opaque.
+   • Read §06 before §04 — kernel rules cite matching premises.
+   • Treat Appendix G (denotational) as normative — it is informative.
+   • Treat Appendix D (theorems) as normative — they are consequences.
+   • Skip Appendix H (stdlib.metta) — most stdlib ops are MeTTa-defined.
+   • Read all of §21 when targeting ST — only §21.2 is needed.
+
+   See `02-reading-paths.md §2.5` for elaboration of each.
+
+══════════════════════════════════════════════════════════════════════

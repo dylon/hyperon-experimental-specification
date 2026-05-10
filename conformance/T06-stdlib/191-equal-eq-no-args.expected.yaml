@@ -1,0 +1,4 @@
+# §11.6 — negative test for equal eq no args; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

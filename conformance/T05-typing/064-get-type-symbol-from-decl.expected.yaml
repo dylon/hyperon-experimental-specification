@@ -1,0 +1,4 @@
+# §08 — get type from a symbol declaration
+results:
+  - atoms: ["Symbol"]
+profile: Core

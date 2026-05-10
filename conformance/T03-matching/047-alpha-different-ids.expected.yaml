@@ -1,0 +1,4 @@
+# Alpha-equivalent: same-named vars, just different IDs after renaming
+results:
+  - atoms: ["True"]
+profile: Core

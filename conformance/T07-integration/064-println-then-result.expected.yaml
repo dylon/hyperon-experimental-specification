@@ -1,0 +1,4 @@
+# §15 — println-then-result
+results:
+  - atoms: ["ok"]
+profile: Core

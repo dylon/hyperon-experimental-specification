@@ -1,0 +1,9 @@
+results:
+  - atoms: ["False"]
+  - atoms: ["False"]
+  - atoms: ["False"]
+  - atoms: ["False"]
+  - atoms: ["False"]
+  - atoms: ["True"]
+profile: Core
+tags: ["stdlib", "arithmetic", "nan", "ieee754", "comparison"]

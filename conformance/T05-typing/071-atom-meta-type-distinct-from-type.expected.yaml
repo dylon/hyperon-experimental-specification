@@ -1,0 +1,4 @@
+# §08 — atom meta type distinct from type
+results:
+  - atoms: ["False"]
+profile: Core

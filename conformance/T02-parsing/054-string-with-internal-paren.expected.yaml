@@ -1,0 +1,4 @@
+# §02 — string with internal parens is one Grounded atom
+results:
+  - atoms: ["Grounded"]
+profile: Kernel

@@ -1,0 +1,89 @@
+══════════════════════════════════════════════════════════════════════
+  Conformance Corpus — T01–T08 ↔ Spec Chapters ↔ Profiles
+══════════════════════════════════════════════════════════════════════
+
+   Source: docs/conformance/02-test-corpus-tour.md and
+           verification/conformance_harness/harness.py PROFILE_DIRS.
+
+
+   PROFILE LATTICE × DIRECTORY MAPPING
+   ───────────────────────────────────
+
+                 ┌─────────────────────────────────────────────┐
+                 │                                             │
+                 │                    FULL                     │
+                 │   T01 + T02 + T03 + T04 + T05 + T06 +       │
+                 │     T07 + T08                               │
+                 │                                             │
+                 └─────────────────┬───────────────────────────┘
+                                   │ ⊃
+                 ┌─────────────────┴───────────────────────────┐
+                 │                                             │
+                 │                    CORE                     │
+                 │   T01 + T02 + T03 + T04 + T05 + T06         │
+                 │                                             │
+                 └─────────────────┬───────────────────────────┘
+                                   │ ⊃
+                 ┌─────────────────┴───────────────────────────┐
+                 │                                             │
+                 │                   KERNEL                    │
+                 │       T01 + T02 + T03 + T04                 │
+                 │                                             │
+                 └─────────────────────────────────────────────┘
+
+
+   PER-DIRECTORY DETAIL
+   ────────────────────
+
+   ┌────────────────────┬───────┬───────────────────┬────────────┬──────────────────────┐
+   │ Directory          │ Count │ Spec sections     │ Profile    │ Sub-profile gating   │
+   ├────────────────────┼───────┼───────────────────┼────────────┼──────────────────────┤
+   │ T01-lexical        │   38  │ §01               │ Kernel     │ none                 │
+   │                    │       │                   │            │                      │
+   │ T02-parsing        │   42  │ §02               │ Kernel     │ none                 │
+   │                    │       │                   │            │                      │
+   │ T03-matching       │   74  │ §04               │ Kernel     │ none                 │
+   │                    │       │                   │            │                      │
+   │ T04-kernel         │   85  │ §06, §07          │ Kernel     │ none                 │
+   │                    │       │                   │            │                      │
+   │ T05-typing         │   56  │ §08               │ Core       │ none                 │
+   │                    │       │                   │            │                      │
+   │ T06-stdlib         │  120  │ §11–§16           │ Core       │ none                 │
+   │                    │       │                   │            │                      │
+   │ T07-integration    │   30  │ §09, §10, §17,    │ Full       │ none                 │
+   │                    │       │   §18             │            │                      │
+   │                    │       │                   │            │                      │
+   │ T08-concurrency    │   18  │ §21               │ Full       │ per-test (required)  │
+   │                    │       │                   │            │                      │
+   ├────────────────────┼───────┼───────────────────┼────────────┼──────────────────────┤
+   │ TOTAL              │  463  │                   │            │                      │
+   └────────────────────┴───────┴───────────────────┴────────────┴──────────────────────┘
+
+
+   FEATURE GATES
+   ─────────────
+
+   Independent of profile + sub-profile. A test's feature requirements
+   are listed in its features: field. Tests requiring features absent
+   from the target are SKIPPED.
+
+       das       Distributed atomspace   (§17.4)
+       fileio    File I/O                (§17.2)
+       random    Random number generation (§17.1)
+       json      JSON encode/decode      (§17.3)
+
+
+   CONCURRENCY SUB-PROFILE GATING IN T08
+   ──────────────────────────────────────
+
+   T08 tests carry concurrency.sub_profile in addition to profile.
+
+       Test sub_profile MT-Shared    ←  runs on MT-Shared, MT-Snapshot,
+                                          MT-Partitioned
+       Test sub_profile MT-Snapshot  ←  runs only on MT-Snapshot
+       Test sub_profile MT-Partitioned ← runs only on MT-Partitioned
+       (No T08 test has sub_profile ST in the seed set.)
+
+   ST runtimes declaring Full will skip every test in T08 cleanly.
+
+══════════════════════════════════════════════════════════════════════

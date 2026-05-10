@@ -1,0 +1,8 @@
+# §18 — small-program-conditional-types
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["positive"]
+  - atoms: ["zero"]
+  - atoms: ["negative"]
+profile: Core

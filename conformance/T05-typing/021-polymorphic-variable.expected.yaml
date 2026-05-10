@@ -1,0 +1,5 @@
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["(MakePair 1 \"hello\")"]
+profile: Core

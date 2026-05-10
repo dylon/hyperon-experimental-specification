@@ -1,0 +1,4 @@
+# §15 — assertEqual-failure-program
+results:
+  - atoms: ["caught"]
+profile: Core

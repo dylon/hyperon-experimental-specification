@@ -1,0 +1,2 @@
+(: foo (->))
+!(get-type foo)

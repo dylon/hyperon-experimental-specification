@@ -1,0 +1,4 @@
+results:
+  - atoms: ["(Error (pow-math 2 99999999999999999999) \"power argument is too big, try using float value\")"]
+    order_significant: false
+profile: Core

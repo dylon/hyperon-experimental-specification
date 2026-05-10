@@ -1,0 +1,4 @@
+# §02 — noeval preserves form
+results:
+  - atoms: ["(+ 1 2)"]
+profile: Kernel

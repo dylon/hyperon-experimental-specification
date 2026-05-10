@@ -1,0 +1,4 @@
+# §06.10.2 E-FUNCTION-NO-RETURN
+errors:
+  - '(Error (function (just-data)) NoReturn)'
+profile: Kernel

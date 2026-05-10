@@ -1,0 +1,4 @@
+# §11 — return-on-error: non-Error first argument → returns 2nd argument
+results:
+  - atoms: ["2"]
+profile: Core

@@ -1,0 +1,3 @@
+results:
+  - atoms: ["(Error (pragma! max-stack-depth -5) UnsignedIntegerIsExpected)"]
+profile: Core

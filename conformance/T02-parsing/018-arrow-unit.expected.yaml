@@ -1,0 +1,4 @@
+# §8.3.1 — arity-0 arrow is the unit type
+results:
+  - atoms: ["(->)"]
+profile: Core

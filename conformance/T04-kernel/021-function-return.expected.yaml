@@ -1,0 +1,4 @@
+# §06.10.2 E-FUNCTION-RETURN
+results:
+  - atoms: ["42"]
+profile: Kernel

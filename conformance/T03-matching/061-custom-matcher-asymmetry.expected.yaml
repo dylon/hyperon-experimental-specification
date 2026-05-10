@@ -1,0 +1,9 @@
+# Type matching succeeds symmetrically because the wildcard rules
+# (TMATCH-UNDEF-LEFT / TMATCH-UNDEF-RIGHT §08.5.1) cover %Undefined%
+# on either side. Number matches Number structurally.
+results:
+  - atoms: ["found"]
+  - atoms: ["found"]
+  - atoms: ["found"]
+profile: Core
+tags: ["matching", "custom-matcher", "type-match"]

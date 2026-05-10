@@ -1,0 +1,16 @@
+concurrency:
+  sub_profile: MT-Shared
+  threads: 2
+  scheduler: arbitrary
+  expected_outcome: any-of
+results:
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["1"]   # only (alice, carol) found before sibling thread added more
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["0"]   # depending on interleave; conjunctive sub-queries not snapshot-consistent
+profile: Full
+tags:
+  - concurrency
+  - sub-profile-mt

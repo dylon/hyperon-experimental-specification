@@ -1,0 +1,4 @@
+# §06.13 — metta call with grounded result
+results:
+  - atoms: ["5"]
+profile: Kernel

@@ -1,0 +1,6 @@
+# spec-3.0 §4.16 (informative — placeholder).
+# Real custom-matcher purity testing requires host-side instrumentation.
+results:
+  - atoms: ["NotReducible"]
+profile: Kernel
+tags: ["informative"]

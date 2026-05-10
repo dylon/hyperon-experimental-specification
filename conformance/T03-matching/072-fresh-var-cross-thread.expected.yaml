@@ -1,0 +1,7 @@
+# spec-3.0 §3.3.2
+# ST sub-profile satisfies trivially. MT sub-profiles MUST produce the
+# same α-normalized result regardless of thread interleaving.
+results:
+  - atoms: ["%Undefined%"]
+profile: Kernel
+sub_profile: ST

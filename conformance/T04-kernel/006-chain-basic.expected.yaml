@@ -1,0 +1,9 @@
+# §06.6.3 — chain evaluates, binds, substitutes
+# (+ 1 2) is NOT kernel-evaluated (not executable in chain context),
+# so $x = (+ 1 2), and (* (+ 1 2) 10) stays.
+# NOTE: chain only triggers kernel-level evaluation; the + operator is grounded
+# so chain's result is the reduced form only if eval is explicitly invoked.
+# With the kernel alone, (+ 1 2) doesn't evaluate by itself.
+results:
+  - atoms: ["(* (+ 1 2) 10)"]
+profile: Kernel

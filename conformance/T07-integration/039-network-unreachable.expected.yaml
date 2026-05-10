@@ -1,0 +1,8 @@
+# §C.7j — NetworkUnreachable error from das-barrier! transport failure
+results:
+  - atoms: ["()"]
+  - atoms: ["caught-network"]
+profile: Full
+features:
+  - das
+das_replica_state: mid-flight

@@ -1,0 +1,4 @@
+# Match fails, else branch uses original bindings (no $x, $y bindings)
+results:
+  - atoms: ["(else unchanged)"]
+profile: Kernel

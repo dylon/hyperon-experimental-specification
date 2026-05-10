@@ -1,0 +1,14 @@
+# §01.4.5, §02.3.1 — `!foo` at top level is the single symbol `!foo`.
+# The `match` query binds $x to the stored symbol `!foo` literally.
+results:
+  - atoms: ['()']
+    order_significant: false
+  - atoms: ['()']
+    order_significant: false
+  - atoms: ['!foo']
+    order_significant: false
+stdout: ""
+stderr: ""
+errors: []
+terminates: true
+profile: Kernel

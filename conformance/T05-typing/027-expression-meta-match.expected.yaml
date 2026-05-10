@@ -1,0 +1,6 @@
+# Expression meta-type as arg type
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["a"]
+profile: Core

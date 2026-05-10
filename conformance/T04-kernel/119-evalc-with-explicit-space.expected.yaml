@@ -1,0 +1,4 @@
+# §06.5 — evalc 5 in a fresh space does not raise an error.
+results:
+  - atoms: ["ok"]
+profile: Kernel

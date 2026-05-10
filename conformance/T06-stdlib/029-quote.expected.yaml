@@ -1,0 +1,4 @@
+# §11.5 — quote prevents reduction
+results:
+  - atoms: ["(quote (+ 1 2))"]
+profile: Core

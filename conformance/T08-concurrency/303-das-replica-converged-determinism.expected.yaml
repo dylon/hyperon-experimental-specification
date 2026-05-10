@@ -1,0 +1,20 @@
+concurrency:
+  sub_profile: MT-Partitioned
+  threads: 3
+  scheduler: arbitrary
+  expected_outcome: exact
+results:
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["converged"]
+profile: Full
+sub_profile: MT-Partitioned
+tags:
+  - concurrency
+  - sub-profile-mt-partitioned

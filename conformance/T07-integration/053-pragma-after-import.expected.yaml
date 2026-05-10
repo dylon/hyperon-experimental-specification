@@ -1,0 +1,5 @@
+# spec-3.0 §9.8.2 (Workstream D)
+# `interpreter` pragma is unset; read returns NotReducible.
+results:
+  - atoms: ["NotReducible"]
+profile: Full

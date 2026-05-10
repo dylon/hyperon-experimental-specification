@@ -1,0 +1,10 @@
+concurrency:
+  sub_profile: MT-Shared
+  threads: 1
+  expected_outcome: exact
+results:
+  - atoms: ["MT-Shared"]
+profile: Full
+tags:
+  - concurrency
+  - sub-profile-mt

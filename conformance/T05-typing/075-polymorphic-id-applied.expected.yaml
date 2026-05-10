@@ -1,0 +1,6 @@
+# §08 — polymorphic id applied; HE returns 2 results per call due to
+# nondeterministic equation matching.
+results:
+  - atoms: ["5", "5"]
+  - atoms: ['"hello"', '"hello"']
+profile: Core

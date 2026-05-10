@@ -1,0 +1,4 @@
+# §15.4 — assertIncludes succeeds: 2 ∈ {1,2,3}
+results:
+  - atoms: ["()"]
+profile: Core

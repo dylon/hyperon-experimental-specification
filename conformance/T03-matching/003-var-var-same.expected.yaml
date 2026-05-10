@@ -1,0 +1,4 @@
+# §04.3 M-VAR-VAR-SAME
+results:
+  - atoms: ["matched"]
+profile: Kernel

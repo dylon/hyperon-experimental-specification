@@ -1,0 +1,19 @@
+concurrency:
+  sub_profile: MT-Shared
+  threads: 2
+  scheduler: arbitrary
+  expected_outcome: any-of
+results:
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["()"]
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["()"]
+      - atoms: ["(bob carol)"]
+profile: Full
+sub_profile: MT-Shared
+tags:
+  - concurrency
+  - sub-profile-mt-shared

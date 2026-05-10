@@ -1,0 +1,4 @@
+# Negative index wraps
+results:
+  - atoms: ["d"]
+profile: Core

@@ -1,0 +1,9 @@
+# spec-3.0 §18.6.0, §18.6.1
+# All four equality tests must return True (cross-variant Integer/Float
+# promotion is normative for Number).
+results:
+  - atoms: ["True"]
+  - atoms: ["True"]
+  - atoms: ["True"]
+  - atoms: ["True"]
+profile: Core

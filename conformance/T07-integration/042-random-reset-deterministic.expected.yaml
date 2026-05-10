@@ -1,0 +1,8 @@
+# §17.1 — random-reset-deterministic
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["3"]
+profile: Full
+features:
+  - random

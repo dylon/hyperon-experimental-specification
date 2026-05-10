@@ -1,0 +1,4 @@
+# $x and $y are distinct by structural equality, but alpha-eq
+results:
+  - atoms: ["False"]
+profile: Core

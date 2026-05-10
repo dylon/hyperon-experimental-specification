@@ -1,0 +1,9 @@
+# spec-3.0 §8.7.6a
+# Both calls succeed because both function-type alternatives are valid.
+# The first matches the Number signature, the second matches String.
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["(op 42)"]
+  - atoms: ['(op "hello")']
+profile: Core

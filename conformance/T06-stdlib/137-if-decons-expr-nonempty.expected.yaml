@@ -1,0 +1,4 @@
+# §11 — if-decons-expr reconstructs the original from its head and tail
+results:
+  - atoms: ["(1 2 3)"]
+profile: Core

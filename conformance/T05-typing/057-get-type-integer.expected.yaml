@@ -1,0 +1,4 @@
+# §13 — get type integer
+results:
+  - atoms: ["Number"]
+profile: Core

@@ -1,0 +1,5 @@
+# §C.7d — IncorrectArgument expected by spec, but HE 0.2.10 emits
+# (BadArgType …) under §E.9.2; the test catches both forms.
+results:
+  - atoms: ["caught-bad-arg-type-divergence"]
+profile: Core

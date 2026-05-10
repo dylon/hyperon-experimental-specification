@@ -1,0 +1,6 @@
+!(bind! &a (new-space))
+!(bind! &b (new-space))
+!(add-atom &a (color red))
+!(add-atom &b (color blue))
+!(match &a (color $c) $c)
+!(match &b (color $c) $c)

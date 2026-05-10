@@ -1,0 +1,9 @@
+# i64::MAX + 1 = i64::MIN
+# i64::MIN - 1 = i64::MAX
+# (i64::MAX / 2 + 1) * 2 = i64::MIN
+results:
+  - atoms: ["-9223372036854775808"]
+  - atoms: ["9223372036854775807"]
+  - atoms: ["-9223372036854775808"]
+profile: Core
+tags: ["stdlib", "arithmetic", "overflow", "wrap"]

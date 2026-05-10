@@ -1,0 +1,7 @@
+# §C.7c — RangeIsEmpty error code raised by random-int on empty range
+results:
+  - atoms: ["()"]
+  - atoms: ["is-range-empty"]
+profile: Core
+features:
+  - random

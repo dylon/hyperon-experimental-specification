@@ -1,0 +1,7 @@
+# spec-3.0 §9.8.2 (Workstream D)
+# Latest set wins; read returns 200.
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["200"]
+profile: Full

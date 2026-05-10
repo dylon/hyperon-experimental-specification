@@ -1,0 +1,4 @@
+# §06.3.5 — Empty removed from top-level results
+results:
+  - atoms: []
+profile: Kernel

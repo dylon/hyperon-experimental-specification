@@ -1,0 +1,4 @@
+# §11 — let-star-multiple-effects
+results:
+  - atoms: ["42"]
+profile: Core

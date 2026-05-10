@@ -1,0 +1,4 @@
+# §06.9.2 — empty arg is an error
+errors:
+  - '(Error (decons-atom ()) "expected: (decons-atom (: <expr> Expression)), found: (decons-atom ())")'
+profile: Kernel

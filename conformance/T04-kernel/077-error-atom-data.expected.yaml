@@ -1,0 +1,3 @@
+results:
+  - atoms: ["(Error (foo) (BadType A B))"]
+profile: Core

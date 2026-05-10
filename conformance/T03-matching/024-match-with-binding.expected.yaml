@@ -1,0 +1,6 @@
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["red", "blue"]
+    order_significant: false
+profile: Kernel

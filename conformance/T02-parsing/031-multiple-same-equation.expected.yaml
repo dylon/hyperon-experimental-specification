@@ -1,0 +1,7 @@
+# Multiple equations for same pattern — non-deterministic
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["A", "B"]
+    order_significant: false
+profile: Kernel

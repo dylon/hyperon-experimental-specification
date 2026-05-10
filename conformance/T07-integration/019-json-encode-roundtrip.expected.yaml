@@ -1,0 +1,6 @@
+results:
+  - atoms: ["()"]
+  - atoms: ["42"]
+profile: Full
+tags:
+  - json

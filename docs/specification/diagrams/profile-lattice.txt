@@ -1,0 +1,113 @@
+══════════════════════════════════════════════════════════════════════
+  MeTTa Conformance Profile and Sub-Profile Lattice
+══════════════════════════════════════════════════════════════════════
+
+   Two orthogonal axes:
+     • Profile lattice:    Kernel ⊂ Core ⊂ Full
+     • Concurrency axis:   ST | MT-Shared | MT-Snapshot | MT-Partitioned
+
+   Plus the orthogonal feature gates:
+     • das | fileio | random | json
+
+
+   PROFILE LATTICE  (vertical containment)
+   ───────────────────────────────────────
+
+                  ┌────────────────────────────────────┐
+                  │                                    │
+                  │              FULL                  │
+                  │                                    │
+                  │   Kernel + Stdlib + Builtin Mods   │
+                  │   + Grounded FFI + Bisim Reporting │
+                  │                                    │
+                  │   Required tests: T01–T07          │
+                  │   + applicable feature subsets     │
+                  │                                    │
+                  └────────────────┬───────────────────┘
+                                   │ ⊃ (strict superset)
+                  ┌────────────────┴───────────────────┐
+                  │                                    │
+                  │              CORE                  │
+                  │                                    │
+                  │           Kernel + Stdlib          │
+                  │                                    │
+                  │   Required tests: T01–T06          │
+                  │                                    │
+                  └────────────────┬───────────────────┘
+                                   │ ⊃
+                  ┌────────────────┴───────────────────┐
+                  │                                    │
+                  │             KERNEL                 │
+                  │                                    │
+                  │   Lex/Parse + Atoms + Matching     │
+                  │   + Spaces + Kernel SOS            │
+                  │   + Top-level + Type system        │
+                  │   + Modules + Runner               │
+                  │                                    │
+                  │   Required tests: T01–T04          │
+                  │                                    │
+                  └────────────────────────────────────┘
+
+   Spec sections required per profile:
+        Kernel    §00–§10  + Appendix A, B, C
+        Core      Kernel + §11–§16
+        Full      Core + §17 + §18 + §19 + §20
+
+
+   CONCURRENCY SUB-PROFILE AXIS  (orthogonal to lattice)
+   ──────────────────────────────────────────────────────
+
+       ST  (default; 1 thread)
+        │
+        │  weakest model — single-owner spaces, single-writer state atoms
+        │
+        ▼
+       MT-Shared       (≥ 2 threads, per-space linearizable)
+        │
+        │  rule L-SPACE: ops on each Σ form a global total order
+        │
+        ▼
+       MT-Snapshot     (MT-Shared + atomic conjunctive queries)
+        │
+        │  rule MT-SNAPSHOT: multi-pattern match against a snapshot
+        │
+       (parallel branch ─►  MT-Partitioned: each Σ owned by one thread,
+                            cross-thread access via message passing)
+
+
+   FEATURE GATES  (orthogonal to lattice and sub-profile)
+   ──────────────────────────────────────────────────────
+
+       das         Distributed atomspace (§17.4); requires MT-Shared
+                   for non-trivial barrier semantics.
+       fileio      File I/O (§17.2); requires host filesystem access.
+       random      RNG (§17.1); generally always available.
+       json        JSON encode/decode (§17.3); always available.
+
+   A vendor's profile claim is a triple (or quadruple):
+
+       (profile, sub_profile, features_set, expected_failures)
+
+
+   TYPICAL CONFIGURATIONS
+   ──────────────────────
+
+   ┌─────────────────────────────┬────────┬─────────────┬─────────────────┐
+   │ Configuration               │ Profile│ Sub-profile │ Features        │
+   ├─────────────────────────────┼────────┼─────────────┼─────────────────┤
+   │ Minimal milestone           │ Kernel │ ST          │ ─               │
+   │ Embedded                    │ Core   │ ST          │ ─               │
+   │ Standard scripting          │ Full   │ ST          │ random + json   │
+   │ HE 0.2.10 baseline          │ Full   │ ST          │ random + json   │
+   │                             │        │             │   + fileio      │
+   │ Multi-threaded server       │ Full   │ MT-Shared   │ random + json   │
+   │                             │        │             │   + fileio      │
+   │ Distributed Hyperon         │ Full   │ MT-Shared   │ + das           │
+   │ Snapshot-isolated           │ Full   │ MT-Snapshot │ random + json   │
+   │ Actor / per-space ownership │ Full   │ MT-Partitioned│ random+ json  │
+   └─────────────────────────────┴────────┴─────────────┴─────────────────┘
+
+   See docs/specification/06-conformance-profiles.md and
+   docs/specification/07-concurrency-sub-profiles.md for detail.
+
+══════════════════════════════════════════════════════════════════════

@@ -1,0 +1,4 @@
+# Conflicting bindings for same variable → fail
+results:
+  - atoms: ["no"]
+profile: Kernel

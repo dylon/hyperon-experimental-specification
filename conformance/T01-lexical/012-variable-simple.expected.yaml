@@ -1,0 +1,4 @@
+# §01.4.3 — a bare variable at top level evaluates to itself (data)
+results:
+  - atoms: ["$x"]
+profile: Kernel

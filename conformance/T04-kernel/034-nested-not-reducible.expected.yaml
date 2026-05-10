@@ -1,0 +1,4 @@
+# eval on NotReducible returns NotReducible as no rule matches
+results:
+  - atoms: ["NotReducible"]
+profile: Kernel

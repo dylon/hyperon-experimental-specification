@@ -1,0 +1,4 @@
+# §12.2 — negative test for size atom bad shape; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

@@ -1,0 +1,7 @@
+# §04.1.1 Gnd × Gnd matching via gv_eq + §18.6.0 host-provided
+# equivalence. HE's Number type defines gv_eq with numeric promotion
+# (Integer 1 ≡ Float 1.0). Per spec-3.0.4, Coq mechanization's
+# match_atoms_fuel uses gv_eq for Gnd × Gnd, not grounded_value_eq_dec.
+results:
+  - atoms: ["promoted"]
+profile: Kernel

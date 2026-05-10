@@ -1,0 +1,6 @@
+# $y has a bound value 42 but no class edge to a retained variable.
+# representative returns None; the resolve(θ, $y) = Some(42) branch
+# fires, substituting 42 into the propagated atom.
+results:
+  - atoms: ["(value-was 42)"]
+profile: Kernel

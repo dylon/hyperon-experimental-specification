@@ -1,0 +1,4 @@
+# §01 — -3 is a Number (Grounded meta-type)
+results:
+  - atoms: ["Grounded"]
+profile: Kernel

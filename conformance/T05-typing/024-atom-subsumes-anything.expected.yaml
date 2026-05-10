@@ -1,0 +1,6 @@
+# Atom arg-type means no evaluation
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["(+ 1 2)"]
+profile: Core

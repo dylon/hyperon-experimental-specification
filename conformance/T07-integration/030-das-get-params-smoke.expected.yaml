@@ -1,0 +1,13 @@
+# Spec: §17.4 das-get-params!.
+# Returns Unit after side-effecting stdout print. Stdout content
+# format is not normatively pinned; the harness compares only the
+# returned atom multiset.
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+profile: Full
+features: [das]
+tags:
+  - das
+  - das-no-network
+  - prints-stdout

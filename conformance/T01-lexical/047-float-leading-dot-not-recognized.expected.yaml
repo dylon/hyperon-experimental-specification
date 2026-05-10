@@ -1,0 +1,4 @@
+# §01 — .5 (leading dot, no integer part) is a Symbol, not a Number
+results:
+  - atoms: ["Symbol"]
+profile: Kernel

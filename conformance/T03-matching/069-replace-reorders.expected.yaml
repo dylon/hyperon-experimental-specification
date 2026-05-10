@@ -1,0 +1,12 @@
+# spec-3.0 §5.10.1
+# After remove(b) + add(b), order is a, c, b (b moved to the end).
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["(a c b)"]
+    order_significant: true
+profile: Kernel

@@ -1,0 +1,5 @@
+# §13.5 — acos-math at 0 returns π/2 ≈ 1.5707963267948966
+results:
+  - atoms: ["1.5707963267948966"]
+profile: Core
+precision_ulp: 1

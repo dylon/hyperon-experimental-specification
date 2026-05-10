@@ -1,0 +1,4 @@
+results:
+  - atoms: ["()"]
+stdout: "Hello\n"
+profile: Core

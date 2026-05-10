@@ -1,0 +1,4 @@
+# §13 — get type arith result
+results:
+  - atoms: ["Number"]
+profile: Core

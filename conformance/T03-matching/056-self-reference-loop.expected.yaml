@@ -1,0 +1,4 @@
+# Self-referential binding creates loop → bindings filtered out
+results:
+  - atoms: ["err"]
+profile: Core

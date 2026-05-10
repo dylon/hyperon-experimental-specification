@@ -1,0 +1,9 @@
+# spec-3.0 §8.7.6
+# All three type declarations surface as alternatives.
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: []
+  - atoms: ["T1", "T2", "T3"]
+    order_significant: false
+profile: Core

@@ -1,0 +1,4 @@
+# §11.4 — get type true
+results:
+  - atoms: ["Bool"]
+profile: Core

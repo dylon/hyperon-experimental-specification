@@ -1,0 +1,9 @@
+# The inner chain produces binding $y ↔ $x (class edge). At the
+# function-exit, $y leaves scope. representative($y, {$x}, θ) returns
+# Some($x), so the propagated atom replaces $y with $x, yielding
+# ($x in-scope). bindings_modulo_alpha accepts any fresh variable
+# in place of $x.
+results:
+  - atoms: ["($x in-scope)"]
+profile: Kernel
+bindings_modulo_alpha: true

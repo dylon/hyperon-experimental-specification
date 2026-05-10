@@ -1,0 +1,4 @@
+# §06.4.6 — wrong arity
+errors:
+  - '(Error (eval) "expected: (eval <atom>), found: (eval)")'
+profile: Kernel

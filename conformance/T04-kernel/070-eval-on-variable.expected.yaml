@@ -1,0 +1,3 @@
+# Evaluating a variable query (= $x $y) may or may not find matches
+tags: ["variable-eval-behavior"]
+profile: Kernel

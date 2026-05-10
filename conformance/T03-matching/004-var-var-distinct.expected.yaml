@@ -1,0 +1,5 @@
+# §04.3 M-VAR-VAR-DISTINCT — variables equated; resolve is either var
+results:
+  - atoms: ["($x $y)"]
+bindings_modulo_alpha: true
+profile: Kernel

@@ -1,0 +1,4 @@
+# Type error — argument doesn't match function's arg type
+errors:
+  - '(Error (square foo) (BadArgType 0 Number NotANumber))'
+profile: Core

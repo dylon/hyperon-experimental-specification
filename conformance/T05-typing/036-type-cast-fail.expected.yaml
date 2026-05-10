@@ -1,0 +1,4 @@
+# 42 is Number, not String
+errors:
+  - "(Error 42 BadType)"
+profile: Core

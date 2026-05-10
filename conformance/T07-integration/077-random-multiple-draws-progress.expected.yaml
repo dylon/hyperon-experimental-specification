@@ -1,0 +1,9 @@
+# §17.1 — random-multiple-draws-progress
+results:
+  - atoms: ["()"]
+  - atoms: ["()"]
+  - atoms: ["823"]
+  - atoms: ["317"]
+profile: Full
+features:
+  - random

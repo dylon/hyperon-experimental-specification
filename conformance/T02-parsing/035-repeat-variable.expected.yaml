@@ -1,0 +1,8 @@
+# Multiple matching equations for different pattern shapes
+results:
+  - atoms: []
+  - atoms: []
+  - atoms: ["True", "False"]
+    order_significant: false
+  - atoms: ["False"]
+profile: Kernel

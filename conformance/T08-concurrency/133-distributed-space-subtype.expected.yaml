@@ -1,0 +1,13 @@
+concurrency:
+  sub_profile: MT-Shared
+  threads: 1
+  expected_outcome: exact
+results:
+  - atoms: ["()"]
+  - atoms: ["DistributedSpace"]
+profile: Full
+tags:
+  - concurrency
+  - sub-profile-mt
+  - das
+  - he-expected-failure

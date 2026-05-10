@@ -1,0 +1,4 @@
+# §06.11 — single result becomes a pair (atom, bindings)
+tags: ["collapse-bind-output-format-specific"]
+profile: Kernel
+order_significant: false

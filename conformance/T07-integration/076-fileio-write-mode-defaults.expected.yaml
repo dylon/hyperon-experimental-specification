@@ -1,0 +1,7 @@
+# §17.2 — fileio-write-mode-defaults
+results:
+  - atoms: ["()"]
+  - atoms: ["done"]
+profile: Full
+features:
+  - fileio

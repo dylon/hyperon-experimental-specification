@@ -1,0 +1,16 @@
+# After the superpose, the space contains all four MARK atoms. The
+# second directive queries every MARK atom's payload. The RESULT
+# multi-set is {A1, A2, B1, B2} regardless of branch serialization
+# order. The branch-serialization rule is observed through the
+# side-effect stream, which this test does not directly expose;
+# the automated check here validates the result multi-set only.
+# A follow-up test using an observer MAY validate non-interleaving
+# directly.
+results:
+  - atoms: ["()"]
+  - atoms: ["A1", "A2", "B1", "B2"]
+profile: Kernel
+order_significant: false
+sub_profile: ST
+tags:
+  - "branch-serialization"

@@ -1,0 +1,3 @@
+# Error atoms have ErrorType
+tags: ["error-type-propagation"]
+profile: Core

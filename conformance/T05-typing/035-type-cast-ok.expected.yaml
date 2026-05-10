@@ -1,0 +1,4 @@
+# 42 is type Number → cast succeeds
+results:
+  - atoms: ["42"]
+profile: Core

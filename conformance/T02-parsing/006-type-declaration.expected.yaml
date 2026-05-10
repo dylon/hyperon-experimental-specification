@@ -1,0 +1,5 @@
+# §02.5 — (: a T) as a top-level directive registers a type declaration
+results:
+  - atoms: []
+  - atoms: ["Bar"]
+profile: Kernel

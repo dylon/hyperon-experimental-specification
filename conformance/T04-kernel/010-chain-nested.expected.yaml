@@ -1,0 +1,4 @@
+# nested chain sequencing
+results:
+  - atoms: ["(+ 6 10)"]
+profile: Core

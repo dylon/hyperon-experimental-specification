@@ -1,0 +1,4 @@
+# §12.2 — error
+errors:
+  - '(Error (car-atom ()) "car-atom expects a non-empty expression as an argument")'
+profile: Core

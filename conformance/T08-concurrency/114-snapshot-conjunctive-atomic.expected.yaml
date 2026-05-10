@@ -1,0 +1,16 @@
+concurrency:
+  sub_profile: MT-Snapshot
+  threads: 2
+  scheduler: arbitrary
+  expected_outcome: any-of
+results:
+  - directives:
+      - atoms: ["()"]
+      - atoms: ["1"]   # snapshot before t2's remove/add: (a 1) and (b 1) match
+  - directives:
+      - atoms: ["()"]
+      - atoms: []      # snapshot after t2's remove of (a 1) but before add: no match
+profile: Full
+tags:
+  - concurrency
+  - sub-profile-mt-snapshot

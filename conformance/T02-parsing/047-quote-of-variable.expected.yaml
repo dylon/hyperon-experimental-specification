@@ -1,0 +1,4 @@
+# §02 — quote of variable
+results:
+  - atoms: ["(quote $x)"]
+profile: Kernel

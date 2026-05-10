@@ -1,0 +1,4 @@
+# §15.3 — assertEqualToResultMsg success returns Unit
+results:
+  - atoms: ["()"]
+profile: Core

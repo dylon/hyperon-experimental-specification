@@ -1,0 +1,3 @@
+errors:
+  - "(Error (foo x) (BadArgType 0 B A))"
+profile: Core

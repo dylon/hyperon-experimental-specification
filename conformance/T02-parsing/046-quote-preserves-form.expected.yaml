@@ -1,0 +1,4 @@
+# §02 — quote preserves form
+results:
+  - atoms: ["(quote (a b c))"]
+profile: Kernel

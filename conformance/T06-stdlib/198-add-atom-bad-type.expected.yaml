@@ -1,0 +1,4 @@
+# §14.2 — negative test for add atom bad type; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

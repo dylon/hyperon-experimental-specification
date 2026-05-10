@@ -1,0 +1,5 @@
+# §06.6.1 + §06.1.3 — variable scope preservation through chain
+# From docs/minimal-metta.md line 194
+results:
+  - atoms: ["B"]
+profile: Core

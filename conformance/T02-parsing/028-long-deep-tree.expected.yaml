@@ -1,0 +1,3 @@
+results:
+  - atoms: ["(a (b (c (d (e f)))))"]
+profile: Kernel

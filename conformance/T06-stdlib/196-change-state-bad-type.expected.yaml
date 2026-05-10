@@ -1,0 +1,4 @@
+# §14.4 — negative test for change state bad type; HE raises an Error atom.
+results:
+  - atoms: ["caught"]
+profile: Core

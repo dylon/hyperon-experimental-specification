@@ -1,0 +1,3 @@
+# Order preservation is implementation-specific
+tags: ["unique-order-insensitive"]
+profile: Core

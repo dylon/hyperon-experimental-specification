@@ -1,0 +1,4 @@
+# §08.5 — type cast fail int to string
+results:
+  - atoms: ["caught"]
+profile: Core

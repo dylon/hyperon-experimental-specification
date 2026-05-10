@@ -1,0 +1,4 @@
+# §02 — deeply nested parens
+results:
+  - atoms: ["((((((((((42))))))))))"]
+profile: Kernel

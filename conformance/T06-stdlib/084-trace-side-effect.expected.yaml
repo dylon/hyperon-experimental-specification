@@ -1,0 +1,5 @@
+results:
+  - atoms: ["42"]
+stderr: "msg-atom
+"
+profile: Core
